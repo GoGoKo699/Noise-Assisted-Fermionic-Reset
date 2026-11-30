@@ -1,6 +1,6 @@
 # A slow mode of the native chain
 
-The native comparator has exactly the [same uniform Hamiltonian and boundary loss port](model.md), with every dephasing coefficient set to zero. It has no time-dependent controls or extra routing operations. This page proves the lower bound needed for the comparison:
+The native comparator has exactly the [same uniform Hamiltonian and boundary loss port](model.md), with every dephasing coefficient set to zero. It has no time-dependent controls or extra routing operations. The [staggered native comparator](detuned_reset.md#matched-coherent-comparator-for-a-defect-free-period-two-chain) extends the slow-mode calculation to nonzero alternating onsite energies and gives a cubic lower bound for either chain-length parity. This page proves the lower bound needed for the comparison:
 
 ```math
 t_{N,0}(\epsilon)=\Omega\!\left(N^3\log\frac1\epsilon\right)

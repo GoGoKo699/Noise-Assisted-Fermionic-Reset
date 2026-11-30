@@ -48,6 +48,18 @@ Francisco Riberi, *Boundary-localized non-Hermitian modes in an absorbing quantu
 [Preprint](https://arxiv.org/abs/2605.08056v4) · [HTML](https://arxiv.org/html/2605.08056v4).  
 Relevant locations: Secs. 2–4 and Appendices A–D, including the exact half-line propagator and absorption probability. This is the current title of the preprint initially circulated as *An Exactly Solvable Absorbing Quantum Walk*.
 
+### MKC13
+
+Jeremy M. Moix, Michael Khasin, and Jianshu Cao, *Coherent quantum transport in disordered systems I. The influence of dephasing on the transport properties and absorption spectra on one-dimensional systems*, **New Journal of Physics 15**, 085010 (2013).
+
+[arXiv:1306.5790](https://arxiv.org/abs/1306.5790). Weak local dephasing induces diffusion in a static disordered chain, with the weak-noise diffusion constant depending on localization length.
+
+### T00
+
+Gerald Teschl, *Jacobi Operators and Completely Integrable Nonlinear Lattices*, **Mathematical Surveys and Monographs 72**, American Mathematical Society (2000).
+
+[Author's online edition](https://www.mat.univie.ac.at/~gerald/ftp/book-jac/jacop.pdf). Chapters 4 and 7 cover Prüfer variables and periodic Jacobi transfer matrices.
+
 ## Decoherent mixing and correlation methods
 
 ### FST06

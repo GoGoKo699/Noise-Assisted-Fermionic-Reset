@@ -7,7 +7,7 @@ python -m pip install -r verification/requirements.txt
 python verification/check_model.py
 ```
 
-The script writes [results.json](results.json). The saved run used Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. It takes a few seconds in the recorded environment. These are floating-point consistency checks; the [scientific proofs](../science/reset_theorem.md) establish the arbitrary-size theorem.
+The script writes [results.json](results.json). The saved run used Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. It takes a few seconds in the recorded environment. These are floating-point consistency checks. The [uniform proof](../science/reset_theorem.md) and the [detuned proof](../science/detuned_reset.md) establish the arbitrary-size theorems.
 
 ## What is checked
 
@@ -21,6 +21,9 @@ The script writes [results.json](results.json). The saved run used Python 3.12.1
 | Adjoint survival effect | Eight to 64 sites; the same rate window; time 4N | A claim based only on localized inputs rather than the worst coherent one-particle input |
 | Exact parity-kick generator identity | Two to four Fock modes | Incorrect transfer of the Gaussian converse to the non-Gaussian averaged channel |
 | Deterministic Gaussian phase-kick branches | Two to four modes; two prescribed kick records; maximally mixed and fully occupied inputs | The loss-action determinant identity, Gaussian vacuum formula, or either finite-time witness bound |
+| Detuned full Fock evolution and reference tests | Two to four modes with staggered energies, a local energy defect and a strong rate at one site | Failure of the heterogeneous covariance or phase-kick normalization |
+| Detuned cofactor and competing events | Lengths 23, 24, 71 and 72, two onsite defects and a fixed-strength dephasing hotspot | Incorrect determinant domination, rotation identity or state-dependent localization hazard |
+| Staggered coherent slow mode | Both length parities through 129 sites and three stagger amplitudes | Wrong band-edge root or population-decay coefficient |
 | Native slow coherent mode | 16 to 128 sites without dephasing | A missing factor of two between amplitude damping and one-particle population survival |
 
 The reference test uses a state of the form (vacuum with reference 0 + an even occupied pattern with reference 1)/sqrt(2). Its system marginal violates Gaussian Wick factorization by 1/4. The closure check therefore tests an allowed non-Gaussian system input. The trace distance is checked for this explicit input; the script does not compute or optimize the full diamond norm.
@@ -40,6 +43,12 @@ At 64 sites and time 4N, the maximum survival over all coherent one-particle inp
 For rate 1/N, the analytic absorption lower constant is approximately 0.0105641. The directly evaluated minimum site absorption probability at 64 sites is approximately 0.324131. The proof deliberately uses a conservative bound.
 
 The native slowest population-decay rate multiplied by N^3 rises from 13.5592 at 16 sites to 15.4975 at 128 sites, consistent with the derived limiting value 8 pi^2/5, approximately 15.7914. This finite sequence supports the rate convention; it does not prove an asymptotic law.
+
+## Detuning and rate variation
+
+The nonuniform test compares the full resolvent with its tail cofactor. It evaluates the real tail's differentiated recurrence and checks that adding the positive imaginary diagonal cannot decrease its absolute determinant. The two competing effects, sink absorption and localization, are solved by independent Lyapunov equations and sum to the identity. A third equation checks the worst-input mean interval bound. Direct quadrature verifies the endpoint absorption convention in one case.
+
+A fixed onsite stagger of 0.9, total static defect strength 1.4 and an additional rate of 0.9 at one site were used for lengths 23, 24, 71 and 72. The smallest site absorption probabilities ranged from 0.03168 to 0.04408. For lengths 128 and 129, the coherent band-edge rates were within 5% of the predicted leading constants for both parities at all three stagger amplitudes. The [saved results](results.json) include the numerical residuals.
 
 ## Two different noise descriptions
 
@@ -61,4 +70,4 @@ This checks rendering and source correspondence. It does not establish the scien
 
 ## Limits
 
-No interval arithmetic, optimal finite-N constant, cutoff profile, disorder tolerance, finite-temperature extension or hardware noise-generation cost is certified. The finite time 4N survival check is stronger than the conservative analytical block constant in these samples; it is not substituted for that proof constant. A finite rate window does not give uniform constants as its endpoints approach zero or infinity. The script does not establish priority or an unrestricted quantum-over-classical advantage.
+The floating-point results certify neither interval bounds nor optimal finite-size constants. The detuned cases test the stated paper model, with no claim about generic extensive disorder, finite-temperature injection or hardware noise-generation costs. The finite time 4N survival check is stronger than the conservative analytical block constant in these samples; it is not substituted for that proof constant. A finite rate window does not give uniform constants as its endpoints approach zero or infinity. The script does not establish priority or an unrestricted quantum-over-classical advantage.

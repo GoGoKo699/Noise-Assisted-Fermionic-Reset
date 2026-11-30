@@ -1,6 +1,6 @@
-# Noise-assisted complete reset on a uniform chain
+# Noise-assisted complete reset with one boundary sink
 
-A single boundary loss port can empty a uniform fermion chain very slowly. Coherent states concentrated near the edge of the hopping band have little amplitude at the lossy endpoint and survive for cubic time in the chain length. Independent phase noise destroys that long-lived mode information while leaving the vacuum unchanged.
+A single boundary loss port can empty a clean or periodically detuned fermion chain very slowly. Coherent states concentrated near the edge of the hopping band have little amplitude at the lossy endpoint and survive for cubic time in the chain length. Independent phase noise destroys that long-lived mode information while leaving the vacuum unchanged.
 
 The result concerns the complete quantum channel: after the stated time, every initial state is close to the vacuum and its correlations with any external reference have been removed. It therefore addresses initialization of the whole register, rather than the transfer efficiency of one selected excitation.
 
@@ -14,12 +14,15 @@ t_{\rm reset}(N,\epsilon;b)
 
 The constants can be chosen uniformly when $`b`$ lies in any fixed positive compact interval. The rate need not be tuned to one exact coefficient. The same uniform coherent chain with $`\gamma=0`$ has a worst-input lower bound of order $`N^3\log(1/\epsilon)`$.
 
+The [detuned theorem](detuned_reset.md) gives the same complete reset order for periodic onsite profiles with bounded-total static defects, independent heterogeneous phase noise above an inverse-size floor and bounded total dephasing strength. A defect-free staggered chain retains the cubic lower bound with the same sink when dephasing is turned off.
+
 ## Follow the argument
 
 | Scientific question | Authoritative account |
 |---|---|
 | Which channel, rate convention, error and resources are fixed? | [Model and statements](model.md) |
 | How can one noisy particle reach a single boundary quickly from every state? | [Resolvent and absorption](absorption.md) |
+| Which static detunings and nonuniform dephasing rates retain the reset order? | [Detuned reset](detuned_reset.md) |
 | Why does particle survival control an arbitrary reference-entangled register, and why is the logarithm necessary? | [Complete reset theorem](reset_theorem.md) |
 | Which exact coherent state forces a cubic native waiting time? | [Native coherent comparison](native_comparator.md) |
 | What does the result mean for initialization and resource accounting? | [Physical interpretation](interpretation.md) |
@@ -34,6 +37,6 @@ The two representations are mathematical descriptions of the same unobserved noi
 
 ## Scope of optimality
 
-The lower bound compares protocols built from quadratic coherent dynamics, classical randomization over such dynamics, and the same single vacuum-loss port. The chosen static uniform device attains that order. The earlier [Fermionic Reset Complexity](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/tree/7cc91ccf5f1e7b503a95105b6d0b6885e1088349) result already permits interacting control to remove the logarithmic loss-action overhead. Here the scientific addition is a local autonomous realization of the noninteracting optimum.
+The lower bound compares protocols built from quadratic coherent dynamics, classical randomization over such dynamics, and the same single vacuum-loss port. The static clean and detuned devices attain that order. The earlier [Fermionic Reset Complexity](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/tree/7cc91ccf5f1e7b503a95105b6d0b6885e1088349) result already permits interacting control to remove the logarithmic loss-action overhead. Here the scientific addition is a local autonomous realization of the noninteracting optimum.
 
-The model has a known clean hopping chain and independent Markovian phase baths. Disorder, finite-temperature injection and the thermodynamic cost of creating the baths require separate analysis.
+The [physical resource account](interpretation.md#counted-physical-resources) specifies the tolerated detuning and rate budgets. General extensive disorder, finite-temperature injection and the thermodynamic cost of creating the baths require separate analysis.

@@ -1,8 +1,8 @@
 # Noise Assisted Fermionic Reset
 
-**Can weak phase noise make a simple quantum chain erase every input quickly?** A uniform fermion chain with one boundary loss port can retain coherent information for cubic time in its length. Adding independent, unobserved onsite dephasing at an inverse-length rate makes complete reset take order $`N\log N`$ at fixed global accuracy.
+**Can weak phase noise make a quantum chain erase every input quickly, even when its onsite energies vary?** A clean or periodically detuned fermion chain with one boundary loss port can retain coherent information for cubic time in its length. Adding independent, unobserved onsite dephasing above an inverse-length rate floor makes complete reset take order $`N\log N`$ at fixed global accuracy.
 
-For $`N`$ modes, unit nearest-neighbor hopping, unit vacuum loss at one endpoint, and onsite dephasing rate $`\gamma=b/N`$ with fixed $`b>0`$, the optimal reset time of this fixed device is
+For $`N`$ modes, unit nearest-neighbor hopping, unit vacuum loss at one endpoint, and onsite dephasing rate $`\gamma=b/N`$ with fixed $`b>0`$, the reset time of this uniform device is
 
 ```math
 \boxed{\displaystyle
@@ -16,9 +16,12 @@ Error is half the diamond distance from global vacuum replacement. The guarantee
 |---|---|---|
 | Weak-noise complete reset: $`\Theta_b(N\log(N/\epsilon))`$ | Static local dynamics erase the whole register and its reference correlations. | [Reset theorem](science/reset_theorem.md) |
 | Identical coherent chain: $`\Omega(N^3\log(1/\epsilon))`$ | A band-edge mode makes the native noiseless device slow in the worst case. | [Native comparison](science/native_comparator.md) |
+| Periodic detuning, bounded-total defects and uneven noise | The complete reset order persists, including when some sites have fixed-strength dephasing. | [Detuned reset theorem](science/detuned_reset.md) |
 | Any fixed rate window $`0\lt b_-\le b\le b_+\lt \infty`$ | Constant-factor rate error preserves the reset order. | [Uniform absorption](science/absorption.md) |
 
 The logarithmic lower bound is inherited from the Gaussian loss-action frontier in [Fermionic Reset Complexity](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/tree/7cc91ccf5f1e7b503a95105b6d0b6885e1088349). The contribution here is attaining that order autonomously with a uniform nearest-neighbor chain, one continuously active sink, and bounded total phase-noise strength. [Relationship to earlier work](references/RELATED_WORK.md)
+
+The detuned theorem applies whenever one energy interval supports uniformly bounded transfer matrices. It includes alternating onsite energies of fixed strength and bounded-total static defects. A defect-free staggered chain still has a cubic worst-input lower bound when dephasing is removed, with the same Hamiltonian and loss port.
 
 ## Why noise helps
 
@@ -36,7 +39,7 @@ The constants are deliberately conservative. The theorem identifies the scaling,
 
 ## Read the science
 
-Start with the [scientific overview](science/README.md), then follow the [model](science/model.md), [uniform absorption proof](science/absorption.md), and [complete reset theorem](science/reset_theorem.md). The [physical interpretation](science/interpretation.md) explains the resources, the role of independent noise, and the distinction between excitation transfer and erasing arbitrary quantum information. The [reference list](references/REFERENCES.md) identifies the primary precedents and pinned scientific accounts.
+Start with the [scientific overview](science/README.md) and the [detuned reset theorem](science/detuned_reset.md). The [model](science/model.md), [uniform-chain absorption proof](science/absorption.md), and [complete reset theorem](science/reset_theorem.md) give the clean-chain proof and the common channel bounds. The [physical interpretation](science/interpretation.md) explains the resources, the role of independent noise, and the distinction between excitation transfer and erasing arbitrary quantum information. The [reference list](references/REFERENCES.md) identifies the primary precedents and pinned scientific accounts.
 
 The [LLM reading guide](llms.txt) maps questions to authoritative files.
 
@@ -51,13 +54,13 @@ python -m pip install -r verification/requirements.txt
 python verification/check_model.py
 ```
 
-The [verification guide](verification/README.md) describes the tested domains and [saved results](verification/results.json). Checks compare full Fock evolution with a closed one-particle equation, include a reference-entangled non-Gaussian input, and verify the resolvent, absorption, phase-flip and slow-mode conventions. These finite diagnostics support the analytical account; they do not replace its arbitrary-size proofs.
+The [verification guide](verification/README.md) describes the tested domains and [saved results](verification/results.json). Checks compare full Fock evolution with a closed one-particle equation, include a reference-entangled non-Gaussian input, and verify the resolvent, absorption, phase-flip and slow-mode conventions. It also checks uneven rates with a fixed-strength hotspot, onsite defects and the staggered coherent comparator. These finite diagnostics support the analytical account; they do not replace its arbitrary-size proofs.
 
 ## Scope
 
-The hopping chain is clean and known; phase baths are independent and Markovian; the loss bath is ideal vacuum. The per-site noise rate is $`b/N`$, while the sum of dephasing coefficients is $`b`$. All loss and dephasing evolution enters the elapsed-time cost. There are no bath records, feedback, auxiliary register or active mode permutations.
+Hopping strengths are uniform, the phase baths are independent and Markovian, and the loss bath is ideal vacuum. In the clean specialization the per-site noise rate is $`b/N`$, while the sum of dephasing coefficients is $`b`$. In the detuned theorem the sum of the local dephasing rates stays bounded and every site has an inverse-length lower bound. All loss and dephasing evolution counts in the elapsed-time cost. There are no bath records, feedback, auxiliary register or active mode permutations.
 
-Optimality is within the fixed noisy model and the corresponding randomized quadratic loss-action class. Interacting controls have a different reset frontier. The native coherent result is a cubic lower bound, not a claimed exact mixing law. Disorder, finite-temperature injection and bath-generation heat or work costs require separate analysis.
+Optimality is within the fixed noisy model and the corresponding randomized quadratic loss-action class. Interacting controls have a different reset frontier. The native coherent result is a cubic lower bound, not a claimed exact mixing law. Extensive nonperiodic disorder, finite-temperature injection and bath-generation heat or work costs remain outside the proved model.
 
 ## Purpose and contact
 

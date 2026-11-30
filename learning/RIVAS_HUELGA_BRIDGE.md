@@ -211,4 +211,14 @@ t_{N,b}(\epsilon)=\Theta_b\!\left(N\log\frac N\epsilon\right),
 \qquad N\ge1,\quad 0\lt\epsilon\le\frac12.
 ```
 
-The statement is uniform on fixed positive compact intervals of $`b`$. It counts the added independent phase baths and elapsed time. It does not establish robustness to arbitrary disorder, finite-temperature injection, or correlated onsite noise, and it does not assign a thermodynamic cost to engineering those baths. The [interpretation](../science/interpretation.md) connects these limits to initialization.
+The statement is uniform on fixed positive compact intervals of $`b`$. It counts the added independent phase baths and elapsed time. Finite-temperature injection, global correlated noise and the thermodynamic cost of engineering the baths require separate models. The [interpretation](../science/interpretation.md) connects these limits to initialization.
+
+## From the clean example to a detuned chain
+
+The same Lindblad formalism applies when the onsite energies and the coefficients of the number jumps differ by site. For example, set the energies on three sites to plus the stagger, minus the stagger and plus the stagger again. Add a small fixed defect to the middle site. The rate of the next localization in this three-site system is the expectation of the diagonal matrix of the three dephasing rates in the normalized surviving state. Its least diagonal entry bounds the rate from below. The same reasoning scales to a long chain when every rate stays above an inverse-length floor.
+
+For a longer staggered chain, one transfer step per site reproduces the finite determinant recurrence. Two alternating steps form a period matrix. In an interval inside a hopping band the period matrix has two distinct unit-modulus eigenvalues, so its successive powers stay bounded. A bounded sum of onsite defects changes this bound by a constant. In the complex resolvent the sink and rate profile add a second bounded sum of increments. Thus even a dephasing hotspot is allowed if the other sites retain their rate floor.
+
+The new step is to exclude loss of the integrated cofactor weight. Write the last two real suffix determinants as a planar vector. Its norm stays between fixed positive bounds and its polar angle runs at a rate proportional to the suffix length. That forces a positive average square for its first determinant component over the band. The complex diagonal damping can only increase the absolute suffix determinant. These two facts supply the same site-uniform before-jump absorption chance as in the clean chain.
+
+Use the [detuned proof](../science/detuned_reset.md#uniform-before-jump-absorption) to trace the recurrence, the rotating angle and the exact renewal constants. Then compare the [staggered coherent device](../science/detuned_reset.md#matched-coherent-comparator-for-a-defect-free-period-two-chain) with the same Hamiltonian and sink but no dephasing. The coherent result uses the defect-free periodic chain and both length parities. The noisy upper bound also accommodates bounded-total defects.

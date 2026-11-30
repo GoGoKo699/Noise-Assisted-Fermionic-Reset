@@ -44,6 +44,14 @@ The additional capability is attaining that reset order with fixed nearest-neigh
 
 **Boundary Memory Erasure** [BME](REFERENCES.md#bme) is another related public account, but its carrier is a constrained qutrit chain: vacancies and two spin labels, with the ordered spin word preserved by hopping. Its final erasure target is completely mixed, and its drain/refill and filling-threshold results depend on that spin-order memory. The present spinless fermion model instead targets the vacuum and supplies bulk dephasing. Neither theorem is transferred to the other's model.
 
+## Detuning and nonuniform dephasing
+
+The [detuned reset theorem](../science/detuned_reset.md) uses the standard periodic Jacobi transfer matrices and Prüfer variables covered in [Teschl](REFERENCES.md#t00), Chapters 4 and 7. The new absorption estimate bounds the full complex denominator, compares the complex suffix determinant with the real one, and integrates the real determinant using its rotating phase. This gives a length-independent absorption opportunity uniformly over all localized inputs, even with varying rates.
+
+[Zhang et al.](REFERENCES.md#zcbk17) study mean transfer time of a single excitation in a similar hopping and sink geometry with static disorder. Their inverse-size dephasing scale is a precedent. The deterministic bounded-transfer setting here supports a worst-input guarantee and the subsequent complete reset result, including arbitrary external references. [Moix, Khasin, and Cao](REFERENCES.md#mkc13) explain how the diffusion constant depends on the localization length for a genuinely disordered one-dimensional model. A fixed Bloch-band estimate requires conditions that may fail in that transport regime.
+
+The [staggered coherent comparison](../science/detuned_reset.md#matched-coherent-comparator-for-a-defect-free-period-two-chain) uses a periodically detuned Hamiltonian with the same sink and no dephasing. Its slow mode is proved for both length parities. The inherited Gaussian loss-action bound applies to both clean and detuned noisy devices.
+
 ## Scope of the comparison
 
 This comparison uses the primary versions and pinned public accounts identified in the [reference list](REFERENCES.md). It supports the stated relationship to those sources, rather than an exhaustive priority claim. The result assigns a reset time in an ideal Markovian model. It does not establish a heat or work advantage, an efficient method for generating the noise, or superiority over arbitrary classical or interacting reset architectures.

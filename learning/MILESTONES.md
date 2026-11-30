@@ -217,27 +217,27 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** Which explicit coherent input makes the native chain wait at least cubic time?
 
-**Understanding target:** Follow the characteristic equation and its analytic band-edge root to a genuine slowly decaying right eigenvector. Explain why this state proves a reset lower bound without requiring an orthogonal eigenbasis or a native upper bound.
+**Understanding target:** Follow the characteristic equation and its analytic band-edge root to a genuine slowly decaying right eigenvector. Explain why this state proves a reset lower bound without requiring an orthogonal eigenbasis or a native upper bound. In the staggered chain, identify the separate characteristic polynomials for even and odd lengths and continue their roots from the same band edge.
 
 **Dependencies and story role:** [M05](#m05-hopping-and-slow-modes), [M12](#m12-green-functions-and-laplace-transforms), [M14](#m14-background-synthesis). Makes the fixed noiseless obstruction precise before showing how noise removes it.
 
 **Conceptual connection:** A single admissible input suffices for a worst-input lower bound, while an inverse gap alone does not establish an upper bound on the whole channel.
 
-**Source pointers:** Anchor: RH §§2.2, 5.4 (pp. 6, 45) for evolution and asymptotic-state context; the slow-mode derivation is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Native comparison](../science/native_comparator.md) · [Right-eigenvector test input](../science/native_comparator.md#the-eigenvector-is-a-valid-reset-test-input).
+**Source pointers:** Anchor: RH §§2.2, 5.4 (pp. 6, 45) for evolution and asymptotic-state context; the slow-mode derivation is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Native comparison](../science/native_comparator.md) · [Right-eigenvector test input](../science/native_comparator.md#the-eigenvector-is-a-valid-reset-test-input) · [Staggered comparator](../science/detuned_reset.md#matched-coherent-comparator-for-a-defect-free-period-two-chain).
 
 ## M16 Localization clock
 
 **Phase:** Narrative/innovation.
 
-**Central question:** Why is the time to a dephasing event independent of the surviving one-particle state?
+**Central question:** What controls the wait to the next localization when dephasing rates differ by site?
 
-**Understanding target:** Use $`\sum_j |j\rangle\langle j|=I`$ to identify the total localization hazard $`\gamma=b/N`$. Explain the resulting interval scale and the site state created when an event occurs.
+**Understanding target:** Use $`\sum_j |j\rangle\langle j|=I`$ to identify the total localization hazard $`\gamma=b/N`$. Explain the resulting interval scale and the site state created when an event occurs. For a nonuniform rate profile the hazard becomes a state-dependent expectation of a positive diagonal operator. Bound the interval using its smallest entry.
 
-**Dependencies and story role:** [M09](#m09-unobserved-unravelings), [M11](#m11-killed-semigroups), [M14](#m14-background-synthesis). Converts the homogeneous dephasing rate into a regenerative clock.
+**Dependencies and story role:** [M09](#m09-unobserved-unravelings), [M11](#m11-killed-semigroups), [M14](#m14-background-synthesis). Converts a lower bound on the dephasing hazard into a regenerative clock.
 
-**Conceptual connection:** The normalization of the one-particle sector makes a quantum jump's total hazard scalar even though its site label depends on the state.
+**Conceptual connection:** A lower bound on the total localization hazard suffices for renewal, even when both the hazard and the jump label depend on the state.
 
-**Source pointers:** Anchor: RH §5.2 (p. 37), supporting generator context. [Source bridge](RIVAS_HUELGA_BRIDGE.md#two-unravelings-with-different-proof-jobs). Project: [Localization representation](../science/model.md#two-exact-representations-of-dephasing) · [Absorption before dephasing](../science/absorption.md#absorption-before-the-next-dephasing-event).
+**Source pointers:** Anchor: RH §5.2 (p. 37), supporting generator context. [Source bridge](RIVAS_HUELGA_BRIDGE.md#two-unravelings-with-different-proof-jobs). Project: [Localization representation](../science/model.md#two-exact-representations-of-dephasing) · [Absorption before dephasing](../science/absorption.md#absorption-before-the-next-dephasing-event) · [Uneven rates](../science/detuned_reset.md#uniform-before-jump-absorption).
 
 ## M17 Absorption before the jump
 
@@ -259,13 +259,13 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** Why does the endpoint Green function have a tractable finite-chain form?
 
-**Understanding target:** Relate the tridiagonal determinant recurrence to second-kind Chebyshev polynomials and identify the endpoint-to-site cofactor. Explain why the sine ratio is an exact resolvent identity rather than a normal-mode approximation.
+**Understanding target:** Relate the tridiagonal determinant recurrence to second-kind Chebyshev polynomials and identify the endpoint-to-site cofactor. Explain why the sine ratio is exact for the clean chain. With onsite variation, identify the corresponding cofactor as a suffix determinant and use its two-step recurrence.
 
 **Dependencies and story role:** [M05](#m05-hopping-and-slow-modes), [M12](#m12-green-functions-and-laplace-transforms), [M17](#m17-absorption-before-the-jump). Supplies the exact formula to which the uniform estimate is applied.
 
 **Conceptual connection:** The simple spatial architecture produces a recurrence that retains the boundary loss exactly.
 
-**Source pointers:** Anchor: RH §2.2 (p. 6), supporting finite-operator context; the Chebyshev identity is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-a-resolvent-to-repeated-absorption). Project: [Endpoint resolvent identity](../science/absorption.md#endpoint-green-function) · [Native characteristic equation](../science/native_comparator.md#characteristic-equation).
+**Source pointers:** Anchor: RH §2.2 (p. 6), supporting finite-operator context; the Chebyshev identity is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-a-resolvent-to-repeated-absorption). Project: [Endpoint resolvent identity](../science/absorption.md#endpoint-green-function) · [Native characteristic equation](../science/native_comparator.md#characteristic-equation) · [Detuned cofactor](../science/detuned_reset.md#uniform-before-jump-absorption).
 
 ## M19 Central energy band
 
@@ -273,13 +273,13 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** How can one extract a positive contribution that remains uniform as the chain grows?
 
-**Understanding target:** Explain the contour parameterization in a fixed central band, the inverse-length imaginary part, and the bounded denominator and Jacobian. Recognize why a fixed positive coefficient of inverse-size dephasing permits length-independent bounds.
+**Understanding target:** Explain the contour parameterization in a fixed central band, the inverse-length imaginary part, and the bounded denominator and Jacobian. For detuning, select a compact interior interval of a Bloch band and bound the transfer products under defects and imaginary broadening whose summed strengths stay bounded.
 
 **Dependencies and story role:** [M18](#m18-chebyshev-cofactor). Changes an exact Green function into a controlled estimate in the relevant joint limit.
 
 **Conceptual connection:** Uniformity follows from bounding the finite-size expression on a chosen energy interval, rather than inserting a size-dependent rate into a fixed-rate asymptotic expansion.
 
-**Source pointers:** Anchor: RH §§2.2–2.3 (pp. 6, 8), supporting operator-evolution context; the contour estimate is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-a-resolvent-to-repeated-absorption). Project: [Central-band estimate](../science/absorption.md#a-fixed-energy-band-carries-a-uniform-probability).
+**Source pointers:** Anchor: RH §§2.2–2.3 (pp. 6, 8), supporting operator-evolution context; the contour estimate is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-a-resolvent-to-repeated-absorption). Project: [Central-band estimate](../science/absorption.md#a-fixed-energy-band-carries-a-uniform-probability) · [Detuned transfer interval](../science/detuned_reset.md#uniform-before-jump-absorption).
 
 ## M20 Uniform absorption probability
 
@@ -287,13 +287,13 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** Why can no localized site evade the sink throughout the next noisy segment?
 
-**Understanding target:** Combine the positive central-band integral with the denominator bound to obtain $`p_j\ge a_b>0`$ for every site and length. Distinguish a proved uniform constant from a sharp or optimized transport probability.
+**Understanding target:** Combine the positive central-band integral with the denominator bound to obtain $`p_j\ge a_b>0`$ for every site and length. For the detuned proof, derive the determinant angle derivative and its uniform integral consequence, then use complex determinant domination. Distinguish the uniform bound from an optimized probability.
 
 **Dependencies and story role:** [M17](#m17-absorption-before-the-jump), [M18](#m18-chebyshev-cofactor), [M19](#m19-central-energy-band). Completes the load-bearing local estimate.
 
 **Conceptual connection:** A spatially varying cofactor still carries uniformly positive integrated weight, allowing every localization outcome to serve as a fresh absorption opportunity.
 
-**Source pointers:** Anchor: RH §2.3.1 (p. 11), supporting contraction context; the uniform probability theorem is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-a-resolvent-to-repeated-absorption). Project: [Uniform probability proof](../science/absorption.md#a-fixed-energy-band-carries-a-uniform-probability).
+**Source pointers:** Anchor: RH §2.3.1 (p. 11), supporting contraction context; the uniform probability theorem is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-a-resolvent-to-repeated-absorption). Project: [Uniform probability proof](../science/absorption.md#a-fixed-energy-band-carries-a-uniform-probability) · [Detuned determinant estimate](../science/detuned_reset.md#uniform-before-jump-absorption).
 
 ## M21 Renewal from every input
 
@@ -413,13 +413,13 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** Which tolerance and resource statements follow from the theorem's constants?
 
-**Understanding target:** Explain uniformity over fixed positive compact intervals of the homogeneous inverse-size noise coefficient. Account for hopping bonds, the single loss port, total dephasing coefficient and exposure, and elapsed time; distinguish this from disorder tolerance or a heat/work claim.
+**Understanding target:** Explain why the lower bound at every site and the upper bound on the sum permit fixed-strength hotspots. Account for the hopping bonds, static onsite terms, the single loss port, the independent noise channels and their total exposure. State which detuning profiles the transfer-band condition covers.
 
 **Dependencies and story role:** [M20](#m20-uniform-absorption-probability), [M25](#m25-complete-upper-bound), [M28](#m28-matching-reset-order). Reconciles the mathematical law with the resources and calibration actually supplied.
 
 **Conceptual connection:** A useful scaling statement includes its limiting regime and charged physical resources, as well as the headline time exponent.
 
-**Source pointers:** Anchor: RH §§5.2, 5.4 (pp. 37, 45), supporting generator and asymptotic-state context; the quantitative rate window is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Positive rate window](../science/reset_theorem.md#uniform-order-and-the-positive-rate-window) · [Resource table](../science/interpretation.md#counted-physical-resources).
+**Source pointers:** Anchor: RH §§5.2, 5.4 (pp. 37, 45), supporting generator and asymptotic-state context; the quantitative rate window is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Positive rate window](../science/reset_theorem.md#uniform-order-and-the-positive-rate-window) · [Detuned theorem](../science/detuned_reset.md) · [Resource table](../science/interpretation.md#counted-physical-resources).
 
 ## M30 Contribution synthesis
 
@@ -427,12 +427,12 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** What does this result add after its assumptions and closest antecedents are stated?
 
-**Understanding target:** Connect the uniform absorption bound, complete-channel upper bound, inherited determinant converse, and native cubic obstruction into one account. Identify the added local autonomous capability and retain the limits concerning coherent controls, interactions, disorder, bath temperature, and thermodynamic cost.
+**Understanding target:** Connect the uniform absorption bound, complete-channel upper bound, inherited determinant converse, and native cubic obstruction into one account. Explain why the clean and staggered coherent comparisons isolate the value of weak noise. Distinguish the proved bounded-total defect tolerance from general disorder and the half-diamond cost from thermodynamic cost.
 
 **Dependencies and story role:** [M14](#m14-background-synthesis), [M15](#m15-native-cubic-obstruction), [M25](#m25-complete-upper-bound), [M28](#m28-matching-reset-order), [M29](#m29-rate-window-and-resources). Integrates both proof directions and the physical interpretation into the global contribution.
 
 **Conceptual connection:** The result is a local autonomous realization of an established reset resource order; its scientific content is assessed at the level of the whole operational task.
 
-**Source pointers:** Anchor: RH §§4.2, 4.5, 5.4 (pp. 26, 33, 45), supporting framework; the complete contribution and comparison are supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Scientific synthesis](../science/README.md) · [Interpretation and scope](../science/interpretation.md#how-to-read-the-comparison) · [Closest work](../references/RELATED_WORK.md).
+**Source pointers:** Anchor: RH §§4.2, 4.5, 5.4 (pp. 26, 33, 45), supporting framework; the complete contribution and comparison are supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Scientific synthesis](../science/README.md) · [Detuned synthesis](../science/detuned_reset.md) · [Interpretation and scope](../science/interpretation.md#how-to-read-the-comparison) · [Closest work](../references/RELATED_WORK.md).
 
 

@@ -15,7 +15,7 @@
     "python": "3.12.14",
     "numpy": "2.3.5",
     "scipy": "1.17.0",
-    "elapsed_seconds": 7.704730360000212
+    "elapsed_seconds": 1.6794580530004168
   },
   "full_fock_reference_checks": [
     {
@@ -113,6 +113,104 @@
     {
       "n": 4,
       "exact_parity_kick_generator_max_error": 0.0
+    }
+  ],
+  "detuned_full_fock_reference_checks": [
+    {
+      "n": 2,
+      "time": 0.74,
+      "input_reference_ebits": 1,
+      "initial_wick_defect": 0.25,
+      "jw_car_error": 0.0,
+      "onebody_closure_max_error": 2.7755575615628914e-16,
+      "reference_marginal_max_error": 2.220446049250313e-16,
+      "nonvacuum_probability": 0.4929939253847758,
+      "mean_particle_number": 0.7315508831452929,
+      "half_trace_distance_to_vacuum_replacement": 0.582198329265637,
+      "gentle_projection_bound_using_actual_nonvacuum": 0.9486322241518703,
+      "trace_error": 0.0
+    },
+    {
+      "n": 2,
+      "time": 4.0,
+      "input_reference_ebits": 1,
+      "initial_wick_defect": 0.25,
+      "jw_car_error": 0.0,
+      "onebody_closure_max_error": 8.326672684688674e-17,
+      "reference_marginal_max_error": 2.220446049250313e-16,
+      "nonvacuum_probability": 0.19813746970576807,
+      "mean_particle_number": 0.20729528915013476,
+      "half_trace_distance_to_vacuum_replacement": 0.19838120823718605,
+      "gentle_projection_bound_using_actual_nonvacuum": 0.5441950873706474,
+      "trace_error": 4.440892098500626e-16
+    },
+    {
+      "n": 2,
+      "exact_parity_kick_generator_max_error": 0.0
+    },
+    {
+      "n": 3,
+      "time": 1.1099999999999999,
+      "input_reference_ebits": 1,
+      "initial_wick_defect": 0.25,
+      "jw_car_error": 0.0,
+      "onebody_closure_max_error": 1.6655189430531984e-16,
+      "reference_marginal_max_error": 1.1102230246251565e-16,
+      "nonvacuum_probability": 0.4808993055367222,
+      "mean_particle_number": 0.6553234138756217,
+      "half_trace_distance_to_vacuum_replacement": 0.5801496280228872,
+      "gentle_projection_bound_using_actual_nonvacuum": 0.9339186899551142,
+      "trace_error": 3.331705602593044e-16
+    },
+    {
+      "n": 3,
+      "time": 6.0,
+      "input_reference_ebits": 1,
+      "initial_wick_defect": 0.25,
+      "jw_car_error": 0.0,
+      "onebody_closure_max_error": 1.6667089764455269e-16,
+      "reference_marginal_max_error": 6.661338147750939e-16,
+      "nonvacuum_probability": 0.25203887833293015,
+      "mean_particle_number": 0.2747658484269252,
+      "half_trace_distance_to_vacuum_replacement": 0.2524386626792149,
+      "gentle_projection_bound_using_actual_nonvacuum": 0.6280541773399605,
+      "trace_error": 2.2248556607027146e-16
+    },
+    {
+      "n": 3,
+      "exact_parity_kick_generator_max_error": 2.220446049250313e-16
+    },
+    {
+      "n": 4,
+      "time": 1.48,
+      "input_reference_ebits": 1,
+      "initial_wick_defect": 0.25,
+      "jw_car_error": 0.0,
+      "onebody_closure_max_error": 1.6653684209726567e-16,
+      "reference_marginal_max_error": 3.3306690738754696e-16,
+      "nonvacuum_probability": 0.49999994086461874,
+      "mean_particle_number": 1.5526983906442342,
+      "half_trace_distance_to_vacuum_replacement": 0.5246875042085979,
+      "gentle_projection_bound_using_actual_nonvacuum": 0.9571067098038266,
+      "trace_error": 2.3868328303751122e-20
+    },
+    {
+      "n": 4,
+      "time": 8.0,
+      "input_reference_ebits": 1,
+      "initial_wick_defect": 0.25,
+      "jw_car_error": 0.0,
+      "onebody_closure_max_error": 1.6656875076934408e-16,
+      "reference_marginal_max_error": 9.43689570931383e-16,
+      "nonvacuum_probability": 0.4314170534478281,
+      "mean_particle_number": 0.6889400323160708,
+      "half_trace_distance_to_vacuum_replacement": 0.4314171785802936,
+      "gentle_projection_bound_using_actual_nonvacuum": 0.8725319835582662,
+      "trace_error": 1.1102363999426016e-15
+    },
+    {
+      "n": 4,
+      "exact_parity_kick_generator_max_error": 2.7755575615628914e-17
     }
   ],
   "resolvent_absorption_checks": [
@@ -552,10 +650,238 @@
     },
     {
       "n": 128,
-      "slowest_one_particle_population_decay_rate": 7.38979023551245e-06,
-      "rate_times_n_cubed": 15.497513371985406,
+      "slowest_one_particle_population_decay_rate": 7.389790235643759e-06,
+      "rate_times_n_cubed": 15.49751337226078,
       "predicted_asymptotic_constant": 15.791367041742973,
-      "relative_difference_from_limit": 0.018608501023425816
+      "relative_difference_from_limit": 0.018608501005987543
+    }
+  ],
+  "detuned_absorption_checks": [
+    {
+      "n": 23,
+      "stagger": 0.9,
+      "total_defect_strength": 1.4,
+      "excess_hotspot_rate": 0.9,
+      "minimum_background_rate": 0.013977649623012303,
+      "total_rate": 1.9410686173776994,
+      "minimum_site_absorption": 0.03946135810369951,
+      "absorption_plus_localization_conservation_error": 3.430589172150332e-14,
+      "maximum_mean_segment_duration": 23.41299813028298,
+      "cofactor_max_error": 1.5742574924190437e-15,
+      "wronskian_max_error": 3.552713678800501e-14,
+      "plancherel_absolute_difference": 5.520583989948591e-14
+    },
+    {
+      "n": 24,
+      "stagger": 0.9,
+      "total_defect_strength": 1.4,
+      "excess_hotspot_rate": 0.9,
+      "minimum_background_rate": 0.01583999448325955,
+      "total_rate": 2.113747268714321,
+      "minimum_site_absorption": 0.04408493222851509,
+      "absorption_plus_localization_conservation_error": 2.930989524239074e-14,
+      "maximum_mean_segment_duration": 19.021390482738138,
+      "cofactor_max_error": 2.673771110915334e-15,
+      "wronskian_max_error": 5.684341886080802e-14,
+      "plancherel_absolute_difference": null
+    },
+    {
+      "n": 71,
+      "stagger": 0.9,
+      "total_defect_strength": 1.4,
+      "excess_hotspot_rate": 0.9,
+      "minimum_background_rate": 0.004632250901472681,
+      "total_rate": 2.1099262130209673,
+      "minimum_site_absorption": 0.03167725368569239,
+      "absorption_plus_localization_conservation_error": 6.763020508697458e-14,
+      "maximum_mean_segment_duration": 77.74524877860279,
+      "cofactor_max_error": 3.2425355437371536e-15,
+      "wronskian_max_error": 5.115907697472721e-13,
+      "plancherel_absolute_difference": null
+    },
+    {
+      "n": 72,
+      "stagger": 0.9,
+      "total_defect_strength": 1.4,
+      "excess_hotspot_rate": 0.9,
+      "minimum_background_rate": 0.004884622027879205,
+      "total_rate": 2.0917347371400314,
+      "minimum_site_absorption": 0.041918120863011096,
+      "absorption_plus_localization_conservation_error": 2.676749224228023e-13,
+      "maximum_mean_segment_duration": 73.64773153545518,
+      "cofactor_max_error": 5.203855855232738e-15,
+      "wronskian_max_error": 5.684341886080801e-13,
+      "plancherel_absolute_difference": null
+    }
+  ],
+  "staggered_native_modes": [
+    {
+      "n": 16,
+      "stagger": 0.0,
+      "population_rate_times_m_cubed": 1.6948981059456685,
+      "predicted_asymptotic_constant": 1.9739208802178716,
+      "relative_difference_from_limit": 0.14135458876214224
+    },
+    {
+      "n": 17,
+      "stagger": 0.0,
+      "population_rate_times_m_cubed": 1.425979402554205,
+      "predicted_asymptotic_constant": 1.9739208802178716,
+      "relative_difference_from_limit": 0.2775903954180714
+    },
+    {
+      "n": 32,
+      "stagger": 0.0,
+      "population_rate_times_m_cubed": 1.8302527130858266,
+      "predicted_asymptotic_constant": 1.9739208802178716,
+      "relative_difference_from_limit": 0.07278314372771999
+    },
+    {
+      "n": 33,
+      "stagger": 0.0,
+      "population_rate_times_m_cubed": 1.6727126753671655,
+      "predicted_asymptotic_constant": 1.9739208802178716,
+      "relative_difference_from_limit": 0.15259385919128643
+    },
+    {
+      "n": 64,
+      "stagger": 0.0,
+      "population_rate_times_m_cubed": 1.9010080387331527,
+      "predicted_asymptotic_constant": 1.9739208802178716,
+      "relative_difference_from_limit": 0.03693807700978935
+    },
+    {
+      "n": 65,
+      "stagger": 0.0,
+      "population_rate_times_m_cubed": 1.8156670546411533,
+      "predicted_asymptotic_constant": 1.9739208802178716,
+      "relative_difference_from_limit": 0.08017232461680579
+    },
+    {
+      "n": 128,
+      "stagger": 0.0,
+      "population_rate_times_m_cubed": 1.9371891715325975,
+      "predicted_asymptotic_constant": 1.9739208802178716,
+      "relative_difference_from_limit": 0.018608501005987543
+    },
+    {
+      "n": 129,
+      "stagger": 0.0,
+      "population_rate_times_m_cubed": 1.8927626777485784,
+      "predicted_asymptotic_constant": 1.9739208802178716,
+      "relative_difference_from_limit": 0.041115225682366474
+    },
+    {
+      "n": 16,
+      "stagger": 0.7,
+      "population_rate_times_m_cubed": 1.9347372077058225,
+      "predicted_asymptotic_constant": 2.1932235171677137,
+      "relative_difference_from_limit": 0.11785680184375158
+    },
+    {
+      "n": 17,
+      "stagger": 0.7,
+      "population_rate_times_m_cubed": 1.6249251266651392,
+      "predicted_asymptotic_constant": 2.1932235171677132,
+      "relative_difference_from_limit": 0.2591155830922621
+    },
+    {
+      "n": 32,
+      "stagger": 0.7,
+      "population_rate_times_m_cubed": 2.0598938226498262,
+      "predicted_asymptotic_constant": 2.1932235171677137,
+      "relative_difference_from_limit": 0.06079165824834254
+    },
+    {
+      "n": 33,
+      "stagger": 0.7,
+      "population_rate_times_m_cubed": 1.8818227698234418,
+      "predicted_asymptotic_constant": 2.1932235171677132,
+      "relative_difference_from_limit": 0.14198313345937874
+    },
+    {
+      "n": 64,
+      "stagger": 0.7,
+      "population_rate_times_m_cubed": 2.125541234403272,
+      "predicted_asymptotic_constant": 2.1932235171677137,
+      "relative_difference_from_limit": 0.030859728721058577
+    },
+    {
+      "n": 65,
+      "stagger": 0.7,
+      "population_rate_times_m_cubed": 2.029920132491725,
+      "predicted_asymptotic_constant": 2.1932235171677132,
+      "relative_difference_from_limit": 0.0744581586863865
+    },
+    {
+      "n": 128,
+      "stagger": 0.7,
+      "population_rate_times_m_cubed": 2.15912943659173,
+      "predicted_asymptotic_constant": 2.1932235171677137,
+      "relative_difference_from_limit": 0.015545191955634419
+    },
+    {
+      "n": 129,
+      "stagger": 0.7,
+      "population_rate_times_m_cubed": 2.109561661399821,
+      "predicted_asymptotic_constant": 2.1932235171677132,
+      "relative_difference_from_limit": 0.03814561311832532
+    },
+    {
+      "n": 16,
+      "stagger": 2.5,
+      "population_rate_times_m_cubed": 1.3402007699384082,
+      "predicted_asymptotic_constant": 1.4493724144100764,
+      "relative_difference_from_limit": 0.07532339058357418
+    },
+    {
+      "n": 17,
+      "stagger": 2.5,
+      "population_rate_times_m_cubed": 1.1233674861215617,
+      "predicted_asymptotic_constant": 1.449372414410076,
+      "relative_difference_from_limit": 0.22492833798082523
+    },
+    {
+      "n": 32,
+      "stagger": 2.5,
+      "population_rate_times_m_cubed": 1.3989869012034428,
+      "predicted_asymptotic_constant": 1.4493724144100764,
+      "relative_difference_from_limit": 0.034763676130224574
+    },
+    {
+      "n": 33,
+      "stagger": 2.5,
+      "population_rate_times_m_cubed": 1.277143522569174,
+      "predicted_asymptotic_constant": 1.449372414410076,
+      "relative_difference_from_limit": 0.1188299778087073
+    },
+    {
+      "n": 64,
+      "stagger": 2.5,
+      "population_rate_times_m_cubed": 1.4254761479428306,
+      "predicted_asymptotic_constant": 1.4493724144100764,
+      "relative_difference_from_limit": 0.016487319773484166
+    },
+    {
+      "n": 65,
+      "stagger": 2.5,
+      "population_rate_times_m_cubed": 1.3610629443265116,
+      "predicted_asymptotic_constant": 1.449372414410076,
+      "relative_difference_from_limit": 0.06092945415930795
+    },
+    {
+      "n": 128,
+      "stagger": 2.5,
+      "population_rate_times_m_cubed": 1.437783459088673,
+      "predicted_asymptotic_constant": 1.4493724144100764,
+      "relative_difference_from_limit": 0.007995843722553686
+    },
+    {
+      "n": 129,
+      "stagger": 2.5,
+      "population_rate_times_m_cubed": 1.4046957208975073,
+      "predicted_asymptotic_constant": 1.449372414410076,
+      "relative_difference_from_limit": 0.030824854308237226
     }
   ]
 }
