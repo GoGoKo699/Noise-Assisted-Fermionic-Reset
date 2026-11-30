@@ -1,6 +1,6 @@
 # Uniform chain, one loss port, and complete reset
 
-The task is to erase an entire quantum register, including its correlations with an arbitrary reference. A small density of residual particles is insufficient: the final register must be close to its global vacuum.
+The task is to erase an entire quantum register, including its correlations with an arbitrary reference. This page fixes the homogeneous convention. The [detuned model](detuned_reset.md) adds real onsite energies and site-dependent dephasing rates while retaining the same error criterion and boundary control. A small density of residual particles is insufficient: the final register must be close to its global vacuum.
 
 ## Register and fixed generator
 

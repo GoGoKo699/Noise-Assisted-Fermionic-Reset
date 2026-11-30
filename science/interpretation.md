@@ -2,7 +2,7 @@
 
 ## Why adding noise helps this reset task
 
-The hopping Hamiltonian transports many wave packets ballistically, but universal initialization must also handle specially chosen coherent states. Near a band edge, a native eigenmode has very small endpoint amplitude. One boundary sink then sees that mode only on a time scale proportional to the cube of the chain length. An initially localized excitation is a mixture of many band components and is a different benchmark.
+The hopping Hamiltonian transports many wave packets ballistically. Universal initialization must also handle specially chosen coherent states. Near a band edge, a native eigenmode has very small endpoint amplitude. One boundary sink then sees that mode only on a time scale proportional to the cube of the chain length. An initially localized excitation is a mixture of many band components and is a different benchmark.
 
 Onsite number dephasing leaves the total particle number unchanged. It can nevertheless destroy the coherent mode structure that shields a particle from the sink. In the one-particle projector-jump description, each dephasing event selects a site; the time to the next such event is of order the chain length when $`\gamma=b/N`$. The resolvent estimate proves a positive chance of absorption during every resulting segment. It is this uniform regenerative probability, rather than a spectral gap alone, that supplies the complete reset guarantee.
 
@@ -42,19 +42,20 @@ Independent onsite noise is material. A single globally correlated jump proporti
 |---|---|
 | Quantum register | $`N`$ fermionic modes on a path |
 | Coherent couplings | $`N-1`$ identical nearest-neighbor hopping terms of unit strength |
+| Onsite energies | Static periodic profile, with an allowed size-independent bound on total defect strength |
 | Particle-removing interface | One unit-rate vacuum-loss port at one endpoint |
-| Phase noise | $`N`$ independent onsite number-dephasing terms, each at rate $`b/N`$ |
-| Sum of dephasing coefficients | $`b`$, independent of the chain length |
+| Phase noise in the uniform specialization | $`N`$ independent onsite number-dephasing terms, each at rate $`b/N`$ |
+| Sum of dephasing coefficients in the uniform specialization | $`b`$, independent of the chain length |
 | Dynamics | Static, time-independent Lindblad generator |
 | Performance cost | Elapsed physical time, with all losses and phase-noise evolution included |
 
-The inverse-size per-site rate can be miscalibrated by a fixed factor while remaining in a fixed interval $`b\in[b_-,b_+]`$ with $`0\lt b_-\le b_+\lt \infty`$. The reset order is uniform on such an interval. This is a homogeneous-rate tolerance statement; it does not assert tolerance of arbitrary spatial disorder or correlated noise.
+The inverse-size per-site rate can be miscalibrated by a fixed factor while remaining in a fixed interval $`b\in[b_-,b_+]`$ with $`0\lt b_-\le b_+\lt \infty`$. The reset order is uniform on such an interval. The [detuned theorem](detuned_reset.md) also allows heterogeneous rates and local hotspots with a positive inverse-size rate floor at each site and a fixed cap on the sum. Its transfer-band hypothesis covers static periodic detuning and bounded-total defects.
 
-With hopping angular frequency $`J`$ and matched loss rate $`\kappa=J`$, rescaling time gives $`\gamma=bJ/N`$ and physical reset time $`\Theta_b(J^{-1}N\log(N/\epsilon))`$. The local hopping strength is bounded, while the total Hamiltonian strength grows with the number of bonds. No fixed total Hamiltonian budget is imposed.
+With hopping angular frequency $`J`$ and matched loss rate $`\kappa=J`$, rescaling time gives $`\gamma=bJ/N`$ and physical reset time $`\Theta_b(J^{-1}N\log(N/\epsilon))`$. The local hopping strength is bounded, while the total Hamiltonian strength grows with the number of bonds. The onsite energies and rate bounds scale with the same hopping frequency. The total phase exposure is the elapsed time times the sum of the rates, while the loss exposure is the elapsed time times the single port rate. The Hamiltonian budget is a local bound.
 
 ## How to read the comparison
 
-The clean noisy chain has a matching reset law. For the identical chain with dephasing removed, an explicit long-lived eigenmode gives a cubic lower bound. This establishes the autonomous speedup without assuming that an inverse spectral gap automatically equals a complete mixing time. The [native comparison](native_comparator.md) states precisely which upper and lower conclusions are proved.
+The clean and detuned noisy chains have a matching reset law. For both the clean and the defect-free staggered chain with dephasing removed, an explicit long-lived eigenmode gives a cubic lower bound. This establishes the autonomous speedup without assuming that an inverse spectral gap automatically equals a complete mixing time. The [native comparison](native_comparator.md) states precisely which upper and lower conclusions are proved.
 
 The resource-class optimum comes from the established loss-action converse in [Fermionic Reset Complexity](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/blob/7cc91ccf5f1e7b503a95105b6d0b6885e1088349/science/gaussian_bound.md). Active mode reshuffling or specially engineered couplings are different implementations of coherent transport. Interacting entropy compression can attain linear action and lies outside the noninteracting comparison class here.
 

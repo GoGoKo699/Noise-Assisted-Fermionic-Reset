@@ -61,16 +61,20 @@ def evolve(generator: csr_matrix, rho: np.ndarray, duration: float) -> np.ndarra
     return vector.reshape(rho.shape, order="F")
 
 
-def one_particle(n: int, gamma: float, kappa: float = 1.0):
-    h = diags([np.ones(n - 1), np.ones(n - 1)], [-1, 1], shape=(n, n), format="csr")
+def one_particle(n: int, gamma: float | np.ndarray, kappa: float = 1.0,
+                 onsite: np.ndarray | None = None):
+    if onsite is None:
+        onsite = np.zeros(n)
+    h = diags([np.ones(n - 1), onsite, np.ones(n - 1)], [-1, 0, 1], format="csr")
     ident = eye(n, format="csr", dtype=complex)
     port = diags([1.0] + [0.0] * (n - 1), format="csr")
-    diagonal = np.zeros(n * n)
-    diagonal[np.arange(n) * (n + 1)] = 1.0
+    rates = np.broadcast_to(gamma, (n,))
+    damping = (rates[:, None] + rates[None, :]) / 2
+    np.fill_diagonal(damping, 0)
     generator = (
         -1j * (kron(ident, h) - kron(h.T, ident))
         - (kappa / 2) * (kron(ident, port) + kron(port, ident))
-        - gamma * diags(1.0 - diagonal)
+        - diags(damping.reshape(-1, order="F"))
     ).tocsr()
     return h.toarray(), port.toarray(), generator
 
@@ -86,7 +90,7 @@ def half_trace_norm(hermitian: np.ndarray) -> float:
     return float(np.abs(np.linalg.eigvalsh((hermitian + hermitian.conj().T) / 2)).sum() / 2)
 
 
-def check_fock_and_reference():
+def check_fock_and_reference(detuned: bool = False):
     rows = []
     for n in (2, 3, 4):
         annihilators = fock_operators(n)
@@ -98,8 +102,13 @@ def check_fock_and_reference():
             + annihilators[j + 1].conj().T @ annihilators[j]
             for j in range(n - 1)
         )
-        gamma = 1 / n
-        jumps = [annihilators[0]] + [math.sqrt(gamma) * op for op in occupations]
+        onsite = 0.7 * (-1.0)**np.arange(n) if detuned else np.zeros(n)
+        rates = np.linspace(0.5, 1.5, n) / n if detuned else np.full(n, 1 / n)
+        if detuned:
+            onsite[-1] += 0.4
+            rates[n // 2] += 0.9
+        h += sum(v * op for v, op in zip(onsite, occupations))
+        jumps = [annihilators[0]] + [math.sqrt(rate) * op for rate, op in zip(rates, occupations)]
         generator = gksl(h, jumps)
         car_error = max(
             float(np.max(np.abs(
@@ -126,7 +135,7 @@ def check_fock_and_reference():
         ref_generator = gksl(
             np.kron(h, np.eye(2)), [np.kron(op, np.eye(2)) for op in jumps]
         )
-        _, _, small_generator = one_particle(n, gamma)
+        _, _, small_generator = one_particle(n, rates, onsite=onsite)
         vacuum = np.zeros((d, d), complex)
         vacuum[0, 0] = 1
         for duration in (0.37 * n, 2.0 * n):
@@ -160,9 +169,9 @@ def check_fock_and_reference():
         # Projector dephasing is EXACTLY a random Gaussian parity-kick generator.
         alternate = gksl(h, [annihilators[0]])
         super_ident = eye(d * d, format="csr", dtype=complex)
-        for number in occupations:
+        for rate, number in zip(rates, occupations):
             parity = csr_matrix(ident - 2 * number)
-            alternate += (gamma / 4) * (kron(parity.conj(), parity) - super_ident)
+            alternate += (rate / 4) * (kron(parity.conj(), parity) - super_ident)
         difference = generator - alternate
         parity_error = float(np.max(np.abs(difference.data))) if difference.nnz else 0.0
         assert parity_error < 1e-13
@@ -342,6 +351,107 @@ def check_native_cubic_mode():
     return rows
 
 
+def check_detuned_absorption():
+    rows = []
+    rng = np.random.default_rng(306)
+    stagger = 0.9
+    for n in (23, 24, 71, 72):
+        onsite = stagger * (-1.0)**np.arange(n)
+        onsite[n // 3] += 0.6
+        onsite[-1] -= 0.8
+        rates = rng.uniform(0.3, 2.1, n) / n
+        rates[n // 2] += 0.9
+        h, port, _ = one_particle(n, rates, onsite=onsite)
+        broadening = np.diag(rates)
+        killed = -1j * h - (port + broadening) / 2
+        absorption = solve_continuous_lyapunov(killed.conj().T, -port)
+        localization = solve_continuous_lyapunov(killed.conj().T, -broadening)
+        mean_duration = solve_continuous_lyapunov(killed.conj().T, -np.eye(n))
+        conservation = float(np.max(np.abs(absorption + localization - np.eye(n))))
+        max_duration = float(np.linalg.eigvalsh(mean_duration).max())
+        probability = float(np.diag(absorption).real.min())
+        assert conservation < 2e-10
+        assert max_duration <= 1 / rates.min() + 2e-10
+        assert 0 < probability <= float(np.diag(absorption).real.max()) < 1
+
+        def endpoint_resolvent(energy, j):
+            matrix = energy * np.eye(n) - h + 1j * (port + broadening) / 2
+            suffix = matrix[j + 1:, j + 1:]
+            return matrix, suffix, np.linalg.det(suffix) / np.linalg.det(matrix)
+
+        max_cofactor_error = 0.0
+        max_wronskian_error = 0.0
+        for energy in np.linspace(math.sqrt(stagger**2 + 1), math.sqrt(stagger**2 + 3), 11):
+            for j in np.unique(np.linspace(0, n - 1, 8, dtype=int)):
+                matrix, suffix, cofactor = endpoint_resolvent(energy, j)
+                max_cofactor_error = max(max_cofactor_error, abs(cofactor - np.linalg.inv(matrix)[0, j]))
+                assert abs(np.linalg.det(suffix)) + 2e-10 >= abs(np.linalg.det(suffix.real))
+                q, previous, dq, previous_dq = 1.0, 0.0, 0.0, 0.0
+                squares = 0.0
+                for detuning in onsite[j + 1:]:
+                    squares += q**2
+                    difference = energy - detuning
+                    q, previous, dq, previous_dq = (
+                        difference * q - previous, q,
+                        q + difference * dq - previous_dq, dq,
+                    )
+                max_wronskian_error = max(max_wronskian_error, abs(dq * previous - q * previous_dq - squares))
+                assert abs(q - np.linalg.det(suffix.real)) < 2e-9
+        assert max_cofactor_error < 2e-9
+        assert max_wronskian_error < 2e-9
+        quadrature_error = None
+        if n == 23:
+            j = n - 1
+            integral, _ = quad(
+                lambda energy: abs(endpoint_resolvent(energy, j)[2])**2 / (2 * math.pi),
+                -np.inf, np.inf, epsabs=2e-10, epsrel=2e-10, limit=250,
+            )
+            quadrature_error = abs(integral - absorption[j, j].real)
+            assert quadrature_error < 2e-8
+        rows.append({
+            "n": n, "stagger": stagger, "total_defect_strength": 1.4,
+            "excess_hotspot_rate": 0.9, "minimum_background_rate": float(rates.min()),
+            "total_rate": float(rates.sum()),
+            "minimum_site_absorption": probability,
+            "absorption_plus_localization_conservation_error": conservation,
+            "maximum_mean_segment_duration": max_duration,
+            "cofactor_max_error": float(max_cofactor_error),
+            "wronskian_max_error": float(max_wronskian_error),
+            "plancherel_absolute_difference": quadrature_error,
+        })
+    return rows
+
+
+def check_staggered_native_modes():
+    rows = []
+    for stagger in (0.0, 0.7, 2.5):
+        edge = math.sqrt(stagger**2 + 4)
+        for m in (8, 16, 32, 64):
+            for parity in (0, 1):
+                n = 2 * m + parity
+                onsite = stagger * (-1.0)**np.arange(n)
+                h, port, _ = one_particle(n, 0, onsite=onsite)
+                modes = eigvals(h - 1j * port / 2)
+                mode = modes[modes.real.argmax()]
+                if parity == 0:
+                    derivative = -math.pi / (2 + 1j * (edge + stagger) / 2)
+                else:
+                    derivative = -math.pi * (edge - stagger + 0.5j) / (edge - stagger + 1j)
+                predicted = 2 * math.pi * derivative.imag / edge
+                observed = float(-2 * mode.imag * m**3)
+                relative_error = abs(observed / predicted - 1)
+                assert observed > 0
+                if m == 64:
+                    assert relative_error < 0.05
+                rows.append({
+                    "n": n, "stagger": stagger,
+                    "population_rate_times_m_cubed": observed,
+                    "predicted_asymptotic_constant": predicted,
+                    "relative_difference_from_limit": relative_error,
+                })
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("results.json"))
@@ -367,10 +477,13 @@ def main():
         },
     }
     result["full_fock_reference_checks"] = check_fock_and_reference()
+    result["detuned_full_fock_reference_checks"] = check_fock_and_reference(detuned=True)
     result["resolvent_absorption_checks"] = check_absorption_and_resolvent()
     result["finite_rate_window_survival"] = check_survival_window()
     result["gaussian_phase_kick_branches"] = check_gaussian_phase_kick_bound()
     result["native_band_edge_mode"] = check_native_cubic_mode()
+    result["detuned_absorption_checks"] = check_detuned_absorption()
+    result["staggered_native_modes"] = check_staggered_native_modes()
     result["runtime"]["elapsed_seconds"] = time.perf_counter() - started
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({

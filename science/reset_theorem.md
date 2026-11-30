@@ -1,6 +1,6 @@
 # Optimal reset order for the fixed noisy chain
 
-For the [model](model.md) with any fixed $`b>0`$, let $`t_{N,b}(\epsilon)`$ be the elapsed time needed for half-diamond error $`\epsilon`$ from global vacuum replacement.
+For the [uniform model](model.md) with any fixed $`b>0`$, let $`t_{N,b}(\epsilon)`$ be the elapsed time needed for half-diamond error $`\epsilon`$ from global vacuum replacement.
 
 ## Theorem
 
@@ -25,6 +25,8 @@ The constants are uniform for $`b`$ in a fixed compact subinterval of $`(0,\inft
 At $`b=1`$ the upper prefactor $`2C_1`$ can be replaced by $`192`$. These constants do not specify an optimal leading coefficient or a cutoff profile.
 
 The result attains the single-port Gaussian loss-action order with a static nearest-neighbor Hamiltonian and weak local noise. Its optimality is within the stated fixed model, and the fully occupied lower-bound witness also constrains prescribed number-conserving quadratic controls with random Gaussian phase kicks and the same loss action. It is not an optimum over arbitrary interacting erasure machines.
+
+The [proof under static detuning](detuned_reset.md) gives a second uniform absorption estimate for uneven dephasing and reuses the two complete-channel arguments below.
 
 ## Upper bound: from one-particle survival to every reference
 
