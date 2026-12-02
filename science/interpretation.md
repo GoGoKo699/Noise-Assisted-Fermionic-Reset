@@ -21,6 +21,8 @@ The criterion controls the entire register and arbitrary correlations with an ex
 
 No Gaussian input promise is used in the upper bound. The occupation matrix closes under the full Lindblad evolution even when the many-body state is nonGaussian. Its closed equation is sufficient because the vacuum is a pure target and nonvacuum probability is bounded by the total expected particle number.
 
+At finite reservoir occupation the replacement state is mixed. Small deviations in the mean number alone cannot show that an arbitrary reference has decoupled. The [bidirectional proof](bidirectional_reset.md#dilation-bound-for-every-reference) compares the true channel with a full swap into the incoming bath state, conditional on each phase record. It then averages the distances, with the bath records inaccessible.
+
 ## Independent noise and two unravelings
 
 The upper bound uses the one-particle localization representation. The lower uses an equivalent phase-flip representation. For $`n_j^2=n_j`$, define $`Z_j=I-2n_j=e^{i\pi n_j}`$. Then
@@ -53,12 +55,14 @@ The inverse-size per-site rate can be miscalibrated by a fixed factor while rema
 
 With hopping angular frequency $`J`$ and matched loss rate $`\kappa=J`$, rescaling time gives $`\gamma=bJ/N`$ and physical reset time $`\Theta_b(J^{-1}N\log(N/\epsilon))`$. The local hopping strength is bounded, while the total Hamiltonian strength grows with the number of bonds. The onsite energies and rate bounds scale with the same hopping frequency. The total phase exposure is the elapsed time times the sum of the rates, while the loss exposure is the elapsed time times the single port rate. The Hamiltonian budget is a local bound.
 
+In the bidirectional version the same port has injection and loss fractions p and 1−p of its fixed total rate. Both contribute to contact exposure and neither provides a record. Its target is the product distribution at filling p. The added assumption is a frequency-independent reservoir occupation over the hopping band.
+
 ## How to read the comparison
 
 The clean and detuned noisy chains have a matching reset law. For both the clean and the defect-free staggered chain with dephasing removed, an explicit long-lived eigenmode gives a cubic lower bound. This establishes the autonomous speedup without assuming that an inverse spectral gap automatically equals a complete mixing time. The [native comparison](native_comparator.md) states precisely which upper and lower conclusions are proved.
 
 The resource-class optimum comes from the established loss-action converse in [Fermionic Reset Complexity](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/blob/7cc91ccf5f1e7b503a95105b6d0b6885e1088349/science/gaussian_bound.md). Active mode reshuffling or specially engineered couplings are different implementations of coherent transport. Interacting entropy compression can attain linear action and lies outside the noninteracting comparison class here.
 
-Finally, number dephasing conserves particles but need not conserve the hopping energy: $`[H,n_j]\ne0`$. The result counts bath coefficients and elapsed time, without assigning a heat, work or apparatus-construction cost to the phase baths. The initial bath is ideal vacuum; nonzero injection changes the reset target and requires a new analysis.
+Number dephasing conserves particles and can exchange hopping energy because $`[H,n_j]\ne0`$. The result counts bath coefficients and elapsed time. Heat, work and the cost of engineering the phase baths are separate resources.
 
 [Return to the scientific route](README.md).

@@ -1,8 +1,10 @@
 # Noise Assisted Fermionic Reset
 
-Question: Can independent onsite dephasing enable complete reset through one boundary port in the presence of static detuning and heterogeneous noise?
+Question: Can independent onsite dephasing enable complete reset through one boundary port in the presence of static detuning, heterogeneous noise and bath injection?
 
 Main result: For unit uniform hopping and unit endpoint loss, independent onsite number dephasing gamma=b/N with fixed b>0 yields complete vacuum-replacement half-diamond reset time Theta_b[N log(N/epsilon)] for N>=1 and 0<epsilon<=1/2. Constants are uniform on fixed positive compact b intervals. Arbitrary inputs and references are allowed. The same complete law holds for periodic onsite profiles with bounded-total static defects when independent rate gamma_j is at least b_minus/N at every site and the sum of the rates is at most b_plus. The clean and defect-free staggered coherent comparators have a native lower bound Omega[N^3 log(1/epsilon)] for both chain-length parities.
+
+Bidirectional port: With total contact rate one, injection fraction p and loss fraction 1-p, the target is the product state with independent occupation p, for every 0<=p<=1. The same complete reset order holds uniformly in p for 0<epsilon<=1/4 under the clean or bounded-transfer hypotheses. Half-diamond control follows from a parity-dressed Gaussian dilation on the full matrix algebra. A total-count witness yields N log[N/(1+sqrt(N min(p,1-p)))]-O(N) at fixed error. The matched clean or defect-free staggered coherent comparison still gives a cubic lower bound.
 
 Authoritative routes:
 - README.md — question, results, scope and reproduction.
@@ -11,6 +13,7 @@ Authoritative routes:
 - science/absorption.md — endpoint Chebyshev resolvent, fixed-band absorption probability, conditional renewal and all-input survival bound.
 - science/reset_theorem.md — arbitrary-reference upper, exact Poisson Gaussian phase-flip lower, error-uniform theorem and compact rate window.
 - science/detuned_reset.md — bounded-transfer criterion, nonuniform killed resolvent, integrated determinant bound, complete reset and staggered coherent comparator.
+- science/bidirectional_reset.md — one-port gain and loss, full-algebra dilation, comparison with full swaps, total-count converse and matched coherent comparator.
 - science/native_comparator.md — analytic band-edge root and a cubic coherent reset lower bound.
 - science/interpretation.md — mechanism, resource meaning and operational limits.
 - references/RELATED_WORK.md — inherited model/transport/resolvent tools, known reset lower, and the new autonomous complete-reset consequence.

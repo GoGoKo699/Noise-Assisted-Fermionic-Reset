@@ -9,6 +9,7 @@ arbitrary-size scaling.  Run: python verification/check_model.py
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import platform
@@ -452,6 +453,182 @@ def check_staggered_native_modes():
     return rows
 
 
+def second_quantized_passive(unitary: np.ndarray) -> np.ndarray:
+    """Implement a passive unitary by its exterior powers in occupation order."""
+    size = len(unitary)
+    patterns = [
+        tuple(j for j, bit in enumerate(bits) if bit)
+        for bits in itertools.product((0, 1), repeat=size)
+    ]
+    result = np.zeros((2**size, 2**size), complex)
+    for row, output_modes in enumerate(patterns):
+        for col, input_modes in enumerate(patterns):
+            if len(output_modes) == len(input_modes):
+                result[row, col] = np.linalg.det(unitary[np.ix_(output_modes, input_modes)])
+    return result
+
+
+def passive_dilation(transfer: np.ndarray) -> np.ndarray:
+    left, amplitudes, right_adjoint = np.linalg.svd(transfer)
+    retained = np.diag(amplitudes)
+    exchanged = np.diag(np.sqrt(np.maximum(0, 1 - amplitudes**2)))
+    identity = np.eye(len(transfer))
+    zero = np.zeros_like(identity)
+    unitary = (
+        np.block([[left, zero], [zero, identity]])
+        @ np.block([[retained, exchanged], [-exchanged, retained]])
+        @ np.block([[right_adjoint, zero], [zero, identity]])
+    )
+    return second_quantized_passive(unitary)
+
+
+def trace_dilation(unitary: np.ndarray, bath: np.ndarray, matrix: np.ndarray) -> np.ndarray:
+    dimension = len(matrix)
+    output = unitary @ np.kron(matrix, bath) @ unitary.conj().T
+    return output.reshape((dimension,) * 4).trace(axis1=1, axis2=3)
+
+
+def bernoulli_sum(probabilities: np.ndarray) -> np.ndarray:
+    distribution = np.array([1.0])
+    for probability in probabilities:
+        distribution = np.convolve(distribution, [1 - probability, probability])
+    return distribution
+
+
+def check_bidirectional_port():
+    rows = []
+    for n in (1, 2, 3, 4):
+        operators = fock_operators(n)
+        number = [c.conj().T @ c for c in operators]
+        dimension = 2**n
+        identity = np.eye(dimension)
+        parity = np.diag([(-1)**state.bit_count() for state in range(dimension)])
+        dressing = (identity + 1j * parity) / math.sqrt(2)
+        onsite = 0.7 * (-1.0)**np.arange(n)
+        onsite[-1] += 0.4
+        rates = np.linspace(0.5, 1.5, n) / n
+        rates[n // 2] += 0.9
+        small_h, port, killed = one_particle(n, rates, onsite=onsite)
+        hamiltonian = sum(
+            small_h[j, k] * operators[j].conj().T @ operators[k]
+            for j in range(n) for k in range(n)
+        )
+        # The joint input has even total parity and a parity-odd off-diagonal
+        # system block relative to the two reference basis states.
+        psi = np.zeros(2 * dimension, complex)
+        psi[0] = psi[2 * 2**(n - 1) + 1] = 1 / math.sqrt(2)
+        rho = np.outer(psi, psi.conj())
+        rotate = np.kron(dressing, np.eye(2))
+        rho_dressed = (rotate @ rho @ rotate.conj().T).reshape(dimension, 2, dimension, 2)
+
+        for duration in (0.75, 8.0 * n):
+            sequence = ((0.3 * duration, n - 1), (0.2 * duration, 0), (0.5 * duration, None))
+            transfer = np.eye(n, dtype=complex)
+            for interval, site in sequence:
+                transfer = expm(interval * (-1j * small_h - port / 2)) @ transfer
+                if site is not None:
+                    transfer[site] *= -1
+            unitary = passive_dilation(transfer)
+            full_swap = passive_dilation(np.zeros_like(transfer))
+            survival = np.linalg.svd(transfer, compute_uv=False)**2
+            _, log_det = np.linalg.slogdet(transfer)
+            determinant_error = abs(2 * log_det + duration)
+            assert determinant_error < 2e-10
+            for p in (0.0, 0.17, 0.5, 0.83, 1.0):
+                bath = np.ones((1, 1))
+                for _ in range(n):
+                    bath = np.kron(bath, np.diag([1 - p, p]))
+                jumps = [math.sqrt(1 - p) * operators[0], math.sqrt(p) * operators[0].conj().T]
+                direct_generator = gksl(hamiltonian, jumps)
+                ref_generator = gksl(
+                    np.kron(hamiltonian, np.eye(2)),
+                    [np.kron(jump, np.eye(2)) for jump in jumps],
+                )
+                extremal_index = dimension - 1 if p <= 0.5 else 0
+                extremal = np.zeros((dimension, dimension), complex)
+                extremal[extremal_index, extremal_index] = 1
+                direct, counts_state = rho.copy(), extremal.copy()
+                for interval, site in sequence:
+                    direct = evolve(ref_generator, direct, interval)
+                    counts_state = evolve(direct_generator, counts_state, interval)
+                    if site is not None:
+                        phase = identity - 2 * number[site]
+                        phase_ref = np.kron(phase, np.eye(2))
+                        direct = phase_ref @ direct @ phase_ref
+                        counts_state = phase @ counts_state @ phase
+
+                received = np.empty_like(rho_dressed)
+                swapped = np.empty_like(rho_dressed)
+                for a, b in itertools.product(range(2), repeat=2):
+                    block = rho_dressed[:, a, :, b]
+                    received[:, a, :, b] = trace_dilation(unitary, bath, block)
+                    swapped[:, a, :, b] = trace_dilation(full_swap, bath, block)
+                dilation_output = rotate.conj().T @ received.reshape(rho.shape) @ rotate
+                target = np.kron(bath, np.eye(2) / 2)
+                reference_error = float(np.max(np.abs(direct - dilation_output)))
+                swap_error = float(np.max(np.abs(swapped.reshape(rho.shape) - target)))
+                distance = half_trace_norm(direct - target)
+                bound = (math.pi / 2) * math.sqrt(survival.sum())
+                assert reference_error < 2e-10 and swap_error < 2e-10
+                assert distance <= bound + 2e-10
+
+                q = min(p, 1 - p)
+                occupation_probabilities = np.zeros(n + 1)
+                for state, population in enumerate(np.diag(counts_state).real):
+                    particles = state.bit_count()
+                    count = particles if p <= 0.5 else n - particles
+                    occupation_probabilities[count] += population
+                count_error = float(np.max(np.abs(
+                    occupation_probabilities - bernoulli_sum(q + (1 - q) * survival)
+                )))
+                assert count_error < 2e-10
+
+                ensemble = gksl(
+                    hamiltonian,
+                    jumps + [math.sqrt(rate) * op for rate, op in zip(rates, number)],
+                )
+                initial_shift = ((1.0 if p <= 0.5 else 0.0) - p) * np.eye(n)
+                actual_shift = onebody(evolve(ensemble, extremal, duration), operators) - p * np.eye(n)
+                shifted_covariance_error = float(np.max(np.abs(
+                    actual_shift - evolve(killed, initial_shift, duration)
+                )))
+                assert shifted_covariance_error < 2e-10
+                rows.append({
+                    "n": n, "p": p, "time": duration,
+                    "fock_vs_dilation_with_reference": reference_error,
+                    "full_swap_vs_product_replacement": swap_error,
+                    "reference_distance": distance, "branch_dilation_bound": bound,
+                    "branch_count_distribution_error": count_error,
+                    "shifted_covariance_error": shifted_covariance_error,
+                    "branch_log_determinant_error": determinant_error,
+                })
+    return rows
+
+
+def check_filling_sensitive_count():
+    rows = []
+    n = 64
+    counts = np.arange(n + 1)
+    rates = np.linspace(0.65, 1.35, n) / n
+    for q, scaled_time in itertools.product((0.0, 1 / n, 0.17, 0.5), (0.07, 0.7, 1.7, 4.2)):
+        survival = np.exp(-rates * n * scaled_time)
+        target = bernoulli_sum(np.full(n, q))
+        branch = bernoulli_sum(q + (1 - q) * survival)
+        delta = (1 - q) * n * math.exp(-scaled_time)
+        above = counts >= n * q + delta / 2
+        threshold_bias = float(branch[above].sum() - target[above].sum())
+        threshold_bound = 1 - 8 * n * q * (1 - q) / delta**2 - 4 / delta
+        mean_bias = float((branch - target) @ counts) / n
+        assert threshold_bias >= threshold_bound - 1e-12
+        assert mean_bias >= delta / n - 1e-12
+        rows.append({
+            "n": n, "minority_filling": q, "time_over_n": scaled_time,
+            "threshold_bias": threshold_bias, "threshold_lower_bound": threshold_bound,
+            "normalized_mean_bias": mean_bias, "normalized_mean_lower_bound": delta / n,
+        })
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("results.json"))
@@ -484,6 +661,8 @@ def main():
     result["native_band_edge_mode"] = check_native_cubic_mode()
     result["detuned_absorption_checks"] = check_detuned_absorption()
     result["staggered_native_modes"] = check_staggered_native_modes()
+    result["bidirectional_boundary_port"] = check_bidirectional_port()
+    result["filling_sensitive_count"] = check_filling_sensitive_count()
     result["runtime"]["elapsed_seconds"] = time.perf_counter() - started
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({

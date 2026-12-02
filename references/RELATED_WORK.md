@@ -56,3 +56,11 @@ The [staggered coherent comparison](../science/detuned_reset.md#matched-coherent
 
 This comparison uses the primary versions and pinned public accounts identified in the [reference list](REFERENCES.md). It supports the stated relationship to those sources, rather than an exhaustive priority claim. The result assigns a reset time in an ideal Markovian model. It does not establish a heat or work advantage, an efficient method for generating the noise, or superiority over arbitrary classical or interacting reset architectures.
 
+## Bidirectional boundary reset
+
+[Coppola, Landi, and Karevski](REFERENCES.md#clk23) derive closed two-point dynamics for local gain, loss, and dephasing. Their model includes the shifted occupation equation used here. Their hydrodynamic analysis treats density and transport observables. [Vernier](REFERENCES.md#v20) studies mixing of the whole system state under different quadratic gain/loss models, using trace distance without an external reference. The present single-port chain has additional quadratic dephasing jumps and asks for diamond-norm replacement at a prescribed bath occupation.
+
+The fermionic Gaussian normal form and composition have earlier treatments in [Greplová and Giedke](REFERENCES.md#gg18) and [Swingle and Wang](REFERENCES.md#sw19). [Barthel and Zhang](REFERENCES.md#bz22) analyze both operator parity sectors for quasi-free generators and treat the distinct closure properties of generators with quadratic jumps. The [bidirectional proof](../science/bidirectional_reset.md) uses a parity conjugation to apply a bath dilation to every system matrix and any reference. A comparison with full swaps bounds the branch error in terms of attenuation. The same one-particle survival estimate then gives the upper bound even though the averaged channel need not be Gaussian.
+
+The determinant obstruction is inherited from the vacuum loss-action comparison. At an interior filling, total occupation of the target itself fluctuates. A single total-count test applied to every unobserved branch turns the determinant into a lower bound that depends on filling and requires no phase record. Together these bounds give the complete reset scaling for the fixed bidirectional port. The exact leading coefficient and a possible cutoff profile remain open.
+

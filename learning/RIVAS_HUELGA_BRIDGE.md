@@ -211,7 +211,7 @@ t_{N,b}(\epsilon)=\Theta_b\!\left(N\log\frac N\epsilon\right),
 \qquad N\ge1,\quad 0\lt\epsilon\le\frac12.
 ```
 
-The statement is uniform on fixed positive compact intervals of $`b`$. It counts the added independent phase baths and elapsed time. Finite-temperature injection, global correlated noise and the thermodynamic cost of engineering the baths require separate models. The [interpretation](../science/interpretation.md) connects these limits to initialization.
+The statement is uniform on fixed positive compact intervals of $`b`$. It counts the added independent phase baths and elapsed time. The [interpretation](../science/interpretation.md) connects these limits to initialization, including the mixed-state target of the bidirectional port.
 
 ## From the clean example to a detuned chain
 
@@ -222,3 +222,11 @@ For a longer staggered chain, one transfer step per site reproduces the finite d
 The new step is to exclude loss of the integrated cofactor weight. Write the last two real suffix determinants as a planar vector. Its norm stays between fixed positive bounds and its polar angle runs at a rate proportional to the suffix length. That forces a positive average square for its first determinant component over the band. The complex diagonal damping can only increase the absolute suffix determinant. These two facts supply the same site-uniform before-jump absorption chance as in the clean chain.
 
 Use the [detuned proof](../science/detuned_reset.md#uniform-before-jump-absorption) to trace the recurrence, the rotating angle and the exact renewal constants. Then compare the [staggered coherent device](../science/detuned_reset.md#matched-coherent-comparator-for-a-defect-free-period-two-chain) with the same Hamiltonian and sink but no dephasing. The coherent result uses the defect-free periodic chain and both length parities. The noisy upper bound also accommodates bounded-total defects.
+
+## From the vacuum to a port with gain and loss
+
+Apply the anchor's stationary-state discussion in §5.4 to a single site coupled to the bidirectional port. In our units the excitation and decay rates sum to one. With no hopping, populations relax toward the bath occupation p at rate one, while a coherence decays at rate one-half before adding dephasing. The difference between the occupation and p has exactly the decay law of the vacuum model. This shifted occupation still closes on a chain, but its decay alone leaves the status of system–reference correlations unresolved.
+
+Use the anchor's complete-positivity discussion in §4.2 to see why the bath can be introduced through a unitary dilation with a fresh mode. The [full-algebra construction](../science/bidirectional_reset.md#phase-trajectories-on-the-full-matrix-algebra) shows how the total-system parity operator appears in the system-first fermionic ordering. Conjugating the whole channel by a parity-dependent phase puts it in the corresponding dilation convention. This point matters for odd matrix elements of the system when an external reference is retained.
+
+After fixing a phase record, choose the orbital bases that diagonalize attenuation. Each system orbital couples to one bath orbital. The actual rotation is close to a full swap when the corresponding attenuation is small. A product bath makes the squared contributions from different pairs add, yielding the [reference-sensitive upper bound](../science/bidirectional_reset.md#dilation-bound-for-every-reference). For the converse, compare total particle or hole counts for an extremal input and the equilibrium product state. The [counting proof](../science/bidirectional_reset.md#occupation-fluctuations-give-the-converse) shows how the variance of that product state sets the scale of the excess that can be detected. The specialized chain and reference estimates are project material.

@@ -62,6 +62,26 @@ Gerald Teschl, *Jacobi Operators and Completely Integrable Nonlinear Lattices*, 
 
 ## Decoherent mixing and correlation methods
 
+### CLK23
+
+Michele Coppola, Gabriel T. Landi, and Dragi Karevski, *Wigner dynamics for quantum gases under inhomogeneous gain and loss processes with dephasing*, **Physical Review A 107**, 052213 (2023).
+Section II, Eqs. (8)–(10), gives the closed correlation equation for spatially varying gain, loss and dephasing. [Journal / DOI](https://doi.org/10.1103/PhysRevA.107.052213) · [arXiv:2212.11029v2](https://arxiv.org/abs/2212.11029v2).
+
+### V20
+
+Eric Vernier, *Mixing times and cutoffs in open quadratic fermionic systems*, **SciPost Physics 9**, 049 (2020).
+Sections 4–5 analyze system-state trace distance and mixing cutoffs for quadratic gain/loss and topological models. [Journal / DOI](https://doi.org/10.21468/SciPostPhys.9.4.049) · [arXiv:2004.11788v2](https://arxiv.org/abs/2004.11788v2).
+
+### GG18
+
+Eliška Greplová and Géza Giedke, *Degradability of Fermionic Gaussian Channels*, **Physical Review Letters 121**, 200501 (2018).
+Background for the standard form of fermionic Gaussian channels and attenuation. [Journal / DOI](https://doi.org/10.1103/PhysRevLett.121.200501).
+
+### SW19
+
+Brian Swingle and Yixu Wang, *Recovery Map for Fermionic Gaussian Channels*, **Journal of Mathematical Physics 60**, 072202 (2019).
+Section II.C describes Gaussian maps on the fermionic operator algebra and their composition. [Journal / DOI](https://doi.org/10.1063/1.5093326) · [arXiv:1811.04956v3](https://arxiv.org/abs/1811.04956v3).
+
 ### FST06
 
 Leonid Fedichkin, Dmitry Solenov, and Christino Tamon, *Mixing and decoherence in continuous-time quantum walks on cycles*, **Quantum Information and Computation 6**, 263–276 (2006).  

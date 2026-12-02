@@ -23,6 +23,8 @@ The logarithmic lower bound is inherited from the Gaussian loss-action frontier 
 
 The detuned theorem applies whenever one energy interval supports uniformly bounded transfer matrices. It includes alternating onsite energies of fixed strength and bounded-total static defects. A defect-free staggered chain still has a cubic worst-input lower bound when dephasing is removed, with the same Hamiltonian and loss port.
 
+The [bidirectional-port theorem](science/bidirectional_reset.md) extends complete reset to a reservoir that both injects and removes particles at the same endpoint. At fixed total contact strength, weak dephasing again gives a reset time of order N log(N/ε), uniformly in the bath occupation, including for a register initially entangled with a reference. The target is now the product state at the bath filling. In the matched clean or staggered device without dephasing, the slow coherent mode still requires cubic time.
+
 ## Why noise helps
 
 Some coherent hopping modes have very little amplitude at the loss port. Independent phase noise breaks their protection. An exact endpoint resolvent gives a size-independent probability that a localized particle is absorbed before its next dephasing event. A regenerative estimate turns that probability into an $`O_b(N)`$ absorption scale for every coherent one-particle input. The closed occupation equation and a vacuum-projection bound then control the full quantum channel.
@@ -54,13 +56,13 @@ python -m pip install -r verification/requirements.txt
 python verification/check_model.py
 ```
 
-The [verification guide](verification/README.md) describes the tested domains and [saved results](verification/results.json). Checks compare full Fock evolution with a closed one-particle equation, include a reference-entangled non-Gaussian input, and verify the resolvent, absorption, phase-flip and slow-mode conventions. It also checks uneven rates with a fixed-strength hotspot, onsite defects and the staggered coherent comparator. These finite diagnostics support the analytical account; they do not replace its arbitrary-size proofs.
+The [verification guide](verification/README.md) describes the tested domains and [saved results](verification/results.json). Checks cover full Fock evolution, reference inputs, the resolvent, phase flips, uneven rates, onsite defects and the staggered coherent comparator. The bidirectional checks independently compare full Fock evolution with the fermionic dilation, including parity-odd matrix elements and both endpoint fillings.
 
 ## Scope
 
 Hopping strengths are uniform, the phase baths are independent and Markovian, and the loss bath is ideal vacuum. In the clean specialization the per-site noise rate is $`b/N`$, while the sum of dephasing coefficients is $`b`$. In the detuned theorem the sum of the local dephasing rates stays bounded and every site has an inverse-length lower bound. All loss and dephasing evolution counts in the elapsed-time cost. There are no bath records, feedback, auxiliary register or active mode permutations.
 
-Optimality is within the fixed noisy model and the corresponding randomized quadratic loss-action class. Interacting controls have a different reset frontier. The native coherent result is a cubic lower bound, not a claimed exact mixing law. Extensive nonperiodic disorder, finite-temperature injection and bath-generation heat or work costs remain outside the proved model.
+The vacuum result attains the loss-action order of the randomized quadratic class. The bidirectional result establishes the reset order for the stated single-port architecture and a frequency-independent reservoir occupation. Interacting controls have a different vacuum reset frontier. The native coherent comparison gives a cubic lower bound. Extensive nonperiodic disorder, thermalization to a Gibbs state of the hopping Hamiltonian and bath-generation costs require separate analysis.
 
 ## Purpose and contact
 

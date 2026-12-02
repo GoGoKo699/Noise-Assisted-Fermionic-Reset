@@ -76,6 +76,8 @@ The vacuum is stationary. Complete positivity and trace-norm contraction imply t
 
 The sink action is exactly $`A=t`$. The dephasing exposure is also explicit: the sum of its coefficients integrated to time $`t`$ is $`bt`$. No thermodynamic work or heat advantage is claimed. Although number dephasing preserves particle number, it does not commute with $`H_N`$ and can exchange energy with the chain.
 
+See [bidirectional boundary reset](bidirectional_reset.md) for the same ordinary matrix-algebra task when the single boundary reservoir has both gain and loss and its product state replaces the vacuum target.
+
 ## One-body equation without a Gaussian-input assumption
 
 For an arbitrary many-body input define
