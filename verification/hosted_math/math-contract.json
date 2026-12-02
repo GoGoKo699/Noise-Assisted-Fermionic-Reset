@@ -294,6 +294,35 @@
       "index": 62,
       "source_sha256": "e22ac5fb6a6a40989072773c884a6b47a1f00f6ccced39749b655da61283f597",
       "expected_text": "a\n    b\n  \n  ≥\n  \n    a\n    \n      \n        b\n        +\n      \n    \n  \n  ,\n  \n    \n  \n  \n    C\n    b\n  \n  ≤\n  \n    \n      1\n      +\n      \n        a\n        \n          \n            b\n            +\n          \n        \n        \n          −\n          1\n        \n      \n    \n    \n      b\n      −\n    \n  \n  ."
+    },
+    {
+      "path": "science/bidirectional_reset.md",
+      "index": 18,
+      "source_sha256": "1ba9e2ccc423e49a03aa6461206642603f266eae2ee163e46cad06c4984b5924",
+      "required_text": [
+        "Θ",
+        "log",
+        "≤"
+      ]
+    },
+    {
+      "path": "science/bidirectional_reset.md",
+      "index": 78,
+      "source_sha256": "96b969a6df16d05c40783bbab6ec152c786681299e298401ab1a90748b04dbc6",
+      "required_text": [
+        "π",
+        "Tr",
+        "≤"
+      ]
+    },
+    {
+      "path": "science/bidirectional_reset.md",
+      "index": 94,
+      "source_sha256": "b9893f0299f971fd0ab9bd9cdd05361e3e8eba491df60cbb9c450feea44085bd",
+      "required_text": [
+        "δ",
+        "≥"
+      ]
     }
   ]
 }

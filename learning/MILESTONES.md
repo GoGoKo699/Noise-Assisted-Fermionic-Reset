@@ -35,7 +35,7 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** Which information must reset remove when the register is correlated with something else?
 
-**Understanding target:** Explain the replacement map $`\mathcal R_N`$ and why its correct joint output is vacuum tensored with the original reference marginal. Recognize that a system-only operation cannot change that marginal.
+**Understanding target:** Explain the vacuum replacement map $`\mathcal R_N`$ and the analogous product-state replacement at nonzero filling. In both cases the correct joint output contains the prescribed system state tensored with the original reference marginal.
 
 **Dependencies and story role:** [M01](#m01-register-and-vacuum). Turns an empty-register target into an input-independent channel task.
 
@@ -343,13 +343,13 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** Why does a small nonvacuum probability also remove correlations with every reference?
 
-**Understanding target:** Follow gentle projection onto the system vacuum and account separately for the projected reference block. Explain how trace preservation restores the original reference marginal in the desired replacement output.
+**Understanding target:** Follow gentle projection onto the system vacuum and account separately for the projected reference block. For a product target at a nonzero filling, follow the comparison with a full fermionic swap and explain why it controls every reference.
 
 **Dependencies and story role:** [M02](#m02-states-references-and-channels), [M03](#m03-trace-and-diamond-global-error), [M23](#m23-many-body-occupation). Completes the step from a particle-number witness to a channel-norm guarantee.
 
 **Conceptual connection:** A pure system target turns near-certain vacuum occupation into approximate system–reference decoupling, with an explicit error conversion.
 
-**Source pointers:** Anchor: RH §4.2 (p. 26) for complete-map context; the gentle-projection reference estimate is additional project material. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-vacuum-probability-to-reference-reset). Project: [Reference-sensitive projection proof](../science/reset_theorem.md#upper-bound-from-one-particle-survival-to-every-reference).
+**Source pointers:** Anchor: RH §4.2 (p. 26) for complete-map context. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-vacuum-probability-to-reference-reset). Project: [Reference-sensitive projection](../science/reset_theorem.md#upper-bound-from-one-particle-survival-to-every-reference) · [Dilation and swap comparison](../science/bidirectional_reset.md#dilation-bound-for-every-reference).
 
 ## M25 Complete upper bound
 
@@ -399,13 +399,13 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** Why is the logarithmic overhead necessary as well as sufficient?
 
-**Understanding target:** Use concavity to bound branchwise vacuum probability at fixed determinant, then average and test the vacuum projector. Combine the resulting lower time with the complete upper bound while preserving their different constants and witness roles.
+**Understanding target:** Use concavity to bound branchwise vacuum probability at fixed determinant. At an interior bath filling, use the determinant to bound the shift of the total particle or hole count and the fluctuations to construct a common threshold for all phase records. Combine the resulting lower time with the complete upper bound.
 
 **Dependencies and story role:** [M03](#m03-trace-and-diamond-global-error), [M25](#m25-complete-upper-bound), [M27](#m27-attenuation-determinant). Establishes the matching order rather than only an achievable protocol.
 
 **Conceptual connection:** A selected physical input proves a channel converse; matching its order with an all-input upper identifies the resource frontier of this architecture.
 
-**Source pointers:** Anchor: RH §4.3 (p. 29), supporting error-contraction context; the Jensen/determinant converse is additional project material. [Source bridge](RIVAS_HUELGA_BRIDGE.md#why-the-determinant-forces-a-logarithm). Project: [Lower bound](../science/reset_theorem.md#lower-bound-the-single-port-determinant-barrier) · [Uniform matching order](../science/reset_theorem.md#uniform-order-and-the-positive-rate-window).
+**Source pointers:** Anchor: RH §4.3 (p. 29) for error contraction. [Source bridge](RIVAS_HUELGA_BRIDGE.md#why-the-determinant-forces-a-logarithm). Project: [Vacuum converse](../science/reset_theorem.md#lower-bound-the-single-port-determinant-barrier) · [Counting converse](../science/bidirectional_reset.md#occupation-fluctuations-give-the-converse).
 
 ## M29 Rate window and resources
 
@@ -427,12 +427,12 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** What does this result add after its assumptions and closest antecedents are stated?
 
-**Understanding target:** Connect the uniform absorption bound, complete-channel upper bound, inherited determinant converse, and native cubic obstruction into one account. Explain why the clean and staggered coherent comparisons isolate the value of weak noise. Distinguish the proved bounded-total defect tolerance from general disorder and the half-diamond cost from thermodynamic cost.
+**Understanding target:** Connect uniform absorption, complete-channel upper bounds, the inherited determinant and the native cubic obstruction. Explain why weak noise helps the clean and staggered chains at either a vacuum or product target. State how the bounded-transfer assumption and flat reservoir occupation enter the claim.
 
 **Dependencies and story role:** [M14](#m14-background-synthesis), [M15](#m15-native-cubic-obstruction), [M25](#m25-complete-upper-bound), [M28](#m28-matching-reset-order), [M29](#m29-rate-window-and-resources). Integrates both proof directions and the physical interpretation into the global contribution.
 
 **Conceptual connection:** The result is a local autonomous realization of an established reset resource order; its scientific content is assessed at the level of the whole operational task.
 
-**Source pointers:** Anchor: RH §§4.2, 4.5, 5.4 (pp. 26, 33, 45), supporting framework; the complete contribution and comparison are supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Scientific synthesis](../science/README.md) · [Detuned synthesis](../science/detuned_reset.md) · [Interpretation and scope](../science/interpretation.md#how-to-read-the-comparison) · [Closest work](../references/RELATED_WORK.md).
+**Source pointers:** Anchor: RH §§4.2, 4.5, 5.4 (pp. 26, 33, 45), supporting framework. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-the-vacuum-to-a-port-with-gain-and-loss). Project: [Scientific synthesis](../science/README.md) · [Detuned synthesis](../science/detuned_reset.md) · [Bidirectional reset](../science/bidirectional_reset.md) · [Closest work](../references/RELATED_WORK.md).
 
 

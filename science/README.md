@@ -1,4 +1,4 @@
-# Noise-assisted complete reset with one boundary sink
+# Noise-assisted complete reset with one boundary port
 
 A single boundary loss port can empty a clean or periodically detuned fermion chain very slowly. Coherent states concentrated near the edge of the hopping band have little amplitude at the lossy endpoint and survive for cubic time in the chain length. Independent phase noise destroys that long-lived mode information while leaving the vacuum unchanged.
 
@@ -16,6 +16,8 @@ The constants can be chosen uniformly when $`b`$ lies in any fixed positive comp
 
 The [detuned theorem](detuned_reset.md) gives the same complete reset order for periodic onsite profiles with bounded-total static defects, independent heterogeneous phase noise above an inverse-size floor and bounded total dephasing strength. A defect-free staggered chain retains the cubic lower bound with the same sink when dephasing is turned off.
 
+The [bidirectional-port theorem](bidirectional_reset.md) keeps the same total boundary rate but lets the reservoir add particles as well as remove them. Weak independent dephasing again achieves the same complete reset order for the product state at the reservoir filling. A dilation comparison replaces the vacuum projection in the upper proof. In the converse, two number measurements control the effect of the equilibrium filling fluctuations.
+
 ## Follow the argument
 
 | Scientific question | Authoritative account |
@@ -24,6 +26,7 @@ The [detuned theorem](detuned_reset.md) gives the same complete reset order for 
 | How can one noisy particle reach a single boundary quickly from every state? | [Resolvent and absorption](absorption.md) |
 | Which static detunings and nonuniform dephasing rates retain the reset order? | [Detuned reset](detuned_reset.md) |
 | Why does particle survival control an arbitrary reference-entangled register, and why is the logarithm necessary? | [Complete reset theorem](reset_theorem.md) |
+| What changes when the port injects particles as well as removing them? | [Bidirectional boundary reset](bidirectional_reset.md) |
 | Which exact coherent state forces a cubic native waiting time? | [Native coherent comparison](native_comparator.md) |
 | What does the result mean for initialization and resource accounting? | [Physical interpretation](interpretation.md) |
 | Which ingredients are inherited and what operational statement is added? | [Related work](../references/RELATED_WORK.md) |
@@ -39,4 +42,4 @@ The two representations are mathematical descriptions of the same unobserved noi
 
 The lower bound compares protocols built from quadratic coherent dynamics, classical randomization over such dynamics, and the same single vacuum-loss port. The static clean and detuned devices attain that order. The earlier [Fermionic Reset Complexity](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/tree/7cc91ccf5f1e7b503a95105b6d0b6885e1088349) result already permits interacting control to remove the logarithmic loss-action overhead. Here the scientific addition is a local autonomous realization of the noninteracting optimum.
 
-The [physical resource account](interpretation.md#counted-physical-resources) specifies the tolerated detuning and rate budgets. General extensive disorder, finite-temperature injection and the thermodynamic cost of creating the baths require separate analysis.
+The [physical resource account](interpretation.md#counted-physical-resources) specifies the tolerated detuning and rate budgets. General extensive disorder, energy-resolving thermal reservoirs and the thermodynamic cost of creating the baths require separate analysis.

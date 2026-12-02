@@ -7,7 +7,7 @@ python -m pip install -r verification/requirements.txt
 python verification/check_model.py
 ```
 
-The script writes [results.json](results.json). The saved run used Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. It takes a few seconds in the recorded environment. These are floating-point consistency checks. The [uniform proof](../science/reset_theorem.md) and the [detuned proof](../science/detuned_reset.md) establish the arbitrary-size theorems.
+The script writes [results.json](results.json). The saved run used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0. It takes a few seconds in the recorded environment. These are floating-point consistency checks. See the [vacuum](../science/reset_theorem.md), [detuned](../science/detuned_reset.md) and [bidirectional](../science/bidirectional_reset.md) proofs for arbitrary lengths.
 
 ## What is checked
 
@@ -25,6 +25,8 @@ The script writes [results.json](results.json). The saved run used Python 3.12.1
 | Detuned cofactor and competing events | Lengths 23, 24, 71 and 72, two onsite defects and a fixed-strength dephasing hotspot | Incorrect determinant domination, rotation identity or state-dependent localization hazard |
 | Staggered coherent slow mode | Both length parities through 129 sites and three stagger amplitudes | Wrong band-edge root or population-decay coefficient |
 | Native slow coherent mode | 16 to 128 sites without dephasing | A missing factor of two between amplitude damping and one-particle population survival |
+| Bidirectional Fock evolution versus Gaussian dilation | One to four sites, five reservoir fillings and two elapsed times with prescribed phase kicks | Incorrect parity dressing, a reference-dependent swap error, a gain/loss normalization error or a wrong count distribution |
+| Filling-sensitive count witness | 64 attenuated orbitals with four bath fillings and four elapsed times | The direction of the occupation shift or a misapplied variance or contact-action bound |
 
 The reference test uses a state of the form (vacuum with reference 0 + an even occupied pattern with reference 1)/sqrt(2). Its system marginal violates Gaussian Wick factorization by 1/4. The closure check therefore tests an allowed non-Gaussian system input. The trace distance is checked for this explicit input; the script does not compute or optimize the full diamond norm.
 
@@ -62,6 +64,12 @@ The upper proof uses projective one-particle dephasing events because they local
 
 Its Poisson phase-flip trajectories are Gaussian. Projective-jump trajectories need not be Gaussian. The checks compare the two unconditional generators exactly in finite Fock space and test the Gaussian attenuation formulas on prescribed phase-flip records. They do not treat a sampled trajectory average as proof of the identity.
 
+## Bidirectional boundary port
+
+For each case the Fock calculation uses the original boundary creation and annihilation operators. The separate dilation calculation constructs the passive unitary from the singular values of the one-body transfer and acts on Fock space through its exterior powers. The joint input contains coherence between even and odd system parity correlated with a reference qubit. The test also replaces all rotations by full swaps and compares the resulting channel output with the product target and the original reference marginal.
+
+Across 40 cases the maximum entry error between the Fock and dilation outputs was below 2e-15. The full-swap error was below 2e-16. The count distributions for the reference-free extremal input agreed with sums of independent Bernoulli variables below 9e-16, and shifted covariances in the full, unconditioned channel agreed with the one-particle equation below 3e-15. The 64-orbital checks verify the common-threshold and normalized mean bounds on specified attenuation spectra. They isolate the counting argument from the dynamics of the spatial chain.
+
 ## Hosted mathematics
 
 The [read-only capture workflow](../.github/workflows/hosted-math.yml) opens the exact proposed GitHub revision at desktop and narrower widths. It compares each accessible MathML structure with MathJax compiled from that same source, checks expression text and display geometry, and retains HTML, screenshots and reports as a CI artifact. The [capture helpers](hosted_math/capture_hosted_math.cjs) and [text checker](hosted_math/check_rendered_math.py) can also run locally with Playwright, Chromium and MathJax. The workflow uses pinned actions, grants only content read access, and does not execute on external-fork pull requests.
@@ -70,4 +78,4 @@ This checks rendering and source correspondence. It does not establish the scien
 
 ## Limits
 
-The floating-point results certify neither interval bounds nor optimal finite-size constants. The detuned cases test the stated paper model, with no claim about generic extensive disorder, finite-temperature injection or hardware noise-generation costs. The finite time 4N survival check is stronger than the conservative analytical block constant in these samples; it is not substituted for that proof constant. A finite rate window does not give uniform constants as its endpoints approach zero or infinity. The script does not establish priority or an unrestricted quantum-over-classical advantage.
+The floating-point results sample the stated models. The proofs supply the uniform constants and the arbitrary-reference bounds. For the bidirectional port the target uses a flat reservoir occupation, so a Gibbs target for the hopping Hamiltonian lies outside this test. The analytical absorption proof uses its stated block constant. The finite 4N survival calculation records separate observations.
