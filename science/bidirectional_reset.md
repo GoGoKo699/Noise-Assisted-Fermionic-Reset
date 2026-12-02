@@ -13,9 +13,9 @@ Keep the path Hamiltonian, unit hopping and independent onsite dephasing from th
 \end{aligned}
 ```
 
-The target is the product state $`\tau_p=\operatorname{diag}(1-p,p)^{\otimes N}`$, with $`0\le p\le1`$. It commutes with every number-conserving Hamiltonian and each phase kick. At site 1 the boundary term fixes its occupation distribution. The reservoir population $`p`$ is independent of frequency. An energy-dependent Gibbs target for the hopping Hamiltonian requires a different reservoir model. The bath streams and dephasing records are inaccessible. The elapsed contact exposure is $`t`$, split into loss and injection exposures $`(1-p)t`$ and $`pt`$. The integrated sum of dephasing coefficients is $`t\sum_j\gamma_j`$.
+The target is the product state $`\tau_p=\mathrm{diag}(1-p,p)^{\otimes N}`$, with $`0\le p\le1`$. It commutes with every number-conserving Hamiltonian and each phase kick. At site 1 the boundary term fixes its occupation distribution. The reservoir population $`p`$ is independent of frequency. An energy-dependent Gibbs target for the hopping Hamiltonian requires a different reservoir model. The bath streams and dephasing records are inaccessible. The elapsed contact exposure is $`t`$, split into loss and injection exposures $`(1-p)t`$ and $`pt`$. The integrated sum of dephasing coefficients is $`t\sum_j\gamma_j`$.
 
-Define $`d_p(t)=\frac12\|\Phi_{p,t}-\mathcal R_p\|_\diamond`$ on the ordinary Fock matrix algebra, where $`\Phi_{p,t}=e^{t\mathcal L_p}`$ and $`\mathcal R_p(X)=\operatorname{Tr}(X)\tau_p`$. The joint target is $`\tau_p\otimes\rho_R`$ for every initial state with reference marginal $`\rho_R`$.
+Define $`d_p(t)=\frac12\|\Phi_{p,t}-\mathcal R_p\|_\diamond`$ on the ordinary Fock matrix algebra, where $`\Phi_{p,t}=e^{t\mathcal L_p}`$ and $`\mathcal R_p(X)=\mathrm{Tr}(X)\tau_p`$. The joint target is $`\tau_p\otimes\rho_R`$ for every initial state with reference marginal $`\rho_R`$.
 
 **Theorem.** For uniform rates $`\gamma_j=b/N`$ at fixed $`b>0`$, the reset time is
 
@@ -64,7 +64,7 @@ Compare the two dilations on an arbitrary purified system/reference input tensor
 \|(e^G-I)|\Psi\rangle\|
 &\le \|G|\Psi\rangle\| \\
 &\le \left(\sum_j\arcsin^2 a_j\right)^{1/2}\\
-&\le \frac{\pi}{2}\sqrt{\operatorname{Tr}(K_\omega^\dagger K_\omega)} .
+&\le \frac{\pi}{2}\sqrt{\mathrm{Tr}(K_\omega^\dagger K_\omega)} .
 \end{aligned}
 ```
 
@@ -75,7 +75,7 @@ For any positive one-particle matrix $`X`$, the average of $`K_\omega X K_\omega
 ```math
 \begin{aligned}
 d_p(t)&\le \frac{\pi}{2}
- \sqrt{\mathbb E_\omega\operatorname{Tr}(K_\omega^\dagger K_\omega)}\\
+ \sqrt{\mathbb E_\omega\mathrm{Tr}(K_\omega^\dagger K_\omega)}\\
 &\le \frac{\pi}{2}\sqrt{N\,2^{-\lfloor t/(2C_{\rm abs}N)\rfloor}} .
 \end{aligned}
 ```
@@ -106,6 +106,6 @@ When $`q=O(1/N)`$ this lower bound is $`N\log N-O(N)`$. At fixed interior fillin
 
 ## Matched coherent comparison
 
-At zero dephasing, keep the same gain and loss rates and the same Hamiltonian. The attenuation generator is still $`-ih-P/2`$. The [clean](native_comparator.md) and [defect-free staggered](detuned_reset.md#matched-coherent-comparator-for-a-defect-free-period-two-chain) calculations give a normalized right eigenmode $`u`$ of $`h-iP/2`$ with eigenvalue $`z`$ and probability-decay rate $`\Gamma_N=-2\operatorname{Im}z=\Theta(N^{-3})`$. Prepare a valid Gaussian state with covariance $`pI+(1-p)uu^\dagger`$ when $`p\le 1/2`$ or $`pI-puu^\dagger`$ otherwise. Measuring occupation of mode $`u`$ after time $`t`$ distinguishes the actual output from the target with bias at least $`\frac12 e^{-\Gamma_N t}`$. Thus the same port without dephasing requires $`\Omega(N^3\log(1/\epsilon))`$ time even for a product target at nonzero filling.
+At zero dephasing, keep the same gain and loss rates and the same Hamiltonian. The attenuation generator is still $`-ih-P/2`$. The [clean](native_comparator.md) and [defect-free staggered](detuned_reset.md#matched-coherent-comparator-for-a-defect-free-period-two-chain) calculations give a normalized right eigenmode $`u`$ of $`h-iP/2`$ with eigenvalue $`z`$ and probability-decay rate $`\Gamma_N=-2\mathrm{Im}z=\Theta(N^{-3})`$. Prepare a valid Gaussian state with covariance $`pI+(1-p)uu^\dagger`$ when $`p\le 1/2`$ or $`pI-puu^\dagger`$ otherwise. Measuring occupation of mode $`u`$ after time $`t`$ distinguishes the actual output from the target with bias at least $`\frac12 e^{-\Gamma_N t}`$. Thus the same port without dephasing requires $`\Omega(N^3\log(1/\epsilon))`$ time even for a product target at nonzero filling.
 
 [Scientific route](README.md) · [Resource accounting](interpretation.md#counted-physical-resources) · [Finite diagnostics](../verification/README.md#bidirectional-boundary-port) · [Closest work](../references/RELATED_WORK.md#bidirectional-boundary-reset)

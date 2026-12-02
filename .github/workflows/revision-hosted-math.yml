@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: 'c6dcaaa6446a73d8e8cc12b73cf3541037a6e3a1'
-      CAPTURE_TREE: '5e248edcbb514f7d2a9b6b877732f47487f2db3f'
+      CAPTURE_REVISION: '8698fb593808cfb8e404cc04d6d662b5e8d0bd31'
+      CAPTURE_TREE: '50e6271e9120f16493691fa1d478ccee41c2a5fc'
       PROBE_PAGE: 'science/bidirectional_reset.md'
       PAGES_FILE: ''
       TEXT_CONTRACT: 'verification/hosted_math/math-contract.json'
