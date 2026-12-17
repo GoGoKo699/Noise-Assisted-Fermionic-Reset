@@ -413,13 +413,13 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** Which tolerance and resource statements follow from the theorem's constants?
 
-**Understanding target:** Explain why the lower bound at every site and the upper bound on the sum permit fixed-strength hotspots. Account for the hopping bonds, static onsite terms, the single loss port, the independent noise channels and their total exposure. State which detuning profiles the transfer-band condition covers.
+**Understanding target:** Explain why the all-site rate floor together with a bounded sum permits fixed-strength hotspots in the detuned theorem. On the clean path, distinguish per-site noise strength, summed strength and the number of dephased sites. Follow the finite-time odd-sublattice observation and the actual no-event probability when every even-site rate is zero.
 
-**Dependencies and story role:** [M20](#m20-uniform-absorption-probability), [M25](#m25-complete-upper-bound), [M28](#m28-matching-reset-order). Reconciles the mathematical law with the resources and calibration actually supplied.
+**Dependencies and story role:** [M20](#m20-uniform-absorption-probability), [M25](#m25-complete-upper-bound), [M28](#m28-matching-reset-order). Connects the renewal bound with the spatial arrangement of its dephasers and the resources actually supplied.
 
 **Conceptual connection:** A useful scaling statement includes its limiting regime and charged physical resources, as well as the headline time exponent.
 
-**Source pointers:** Anchor: RH §§5.2, 5.4 (pp. 37, 45), supporting generator and asymptotic-state context; the quantitative rate window is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Positive rate window](../science/reset_theorem.md#uniform-order-and-the-positive-rate-window) · [Detuned theorem](../science/detuned_reset.md) · [Resource table](../science/interpretation.md#counted-physical-resources).
+**Source pointers:** Anchor: RH §§5.2, 5.4 (pp. 37, 45), supporting generator and asymptotic-state context; the quantitative rate window is supplied by the project. [Source bridge](RIVAS_HUELGA_BRIDGE.md#native-comparison-and-final-synthesis). Project: [Positive rate window](../science/reset_theorem.md#uniform-order-and-the-positive-rate-window) · [Detuned theorem](../science/detuned_reset.md) · [Resource table](../science/interpretation.md#counted-physical-resources) · [Odd-sublattice proof](../science/spatial_coverage.md#first-event-control-on-the-odd-sublattice) · [Spatial bridge](RIVAS_HUELGA_BRIDGE.md#from-a-rate-at-every-site-to-spatial-coverage).
 
 ## M30 Contribution synthesis
 
@@ -427,12 +427,12 @@ The milestones express conceptual understanding, dependencies, and scientific so
 
 **Central question:** What does this result add after its assumptions and closest antecedents are stated?
 
-**Understanding target:** Connect uniform absorption, complete-channel upper bounds, the inherited determinant and the native cubic obstruction. Explain why weak noise helps the clean and staggered chains at either a vacuum or product target. State how the bounded-transfer assumption and flat reservoir occupation enter the claim.
+**Understanding target:** Connect uniform absorption, complete-channel upper bounds, the inherited determinant and the native cubic obstruction. Explain why weak noise helps the clean and staggered chains at either a vacuum or product target. State how the bounded-transfer assumption and flat reservoir occupation enter the claim. Connect the squared-length gap obstruction to the necessary dephaser count; distinguish that converse from the odd-only sufficient architecture, and explain why neither claim fixes the minimum possible count.
 
 **Dependencies and story role:** [M14](#m14-background-synthesis), [M15](#m15-native-cubic-obstruction), [M25](#m25-complete-upper-bound), [M28](#m28-matching-reset-order), [M29](#m29-rate-window-and-resources). Integrates both proof directions and the physical interpretation into the global contribution.
 
-**Conceptual connection:** The result is a local autonomous realization of an established reset resource order; its scientific content is assessed at the level of the whole operational task.
+**Conceptual connection:** The result is a local autonomous realization of an established reset resource order with separate constraints on spatial coverage. Its scientific content concerns the whole replacement task, not one favorable excitation.
 
-**Source pointers:** Anchor: RH §§4.2, 4.5, 5.4 (pp. 26, 33, 45), supporting framework. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-the-vacuum-to-a-port-with-gain-and-loss). Project: [Scientific synthesis](../science/README.md) · [Detuned synthesis](../science/detuned_reset.md) · [Bidirectional reset](../science/bidirectional_reset.md) · [Closest work](../references/RELATED_WORK.md).
+**Source pointers:** Anchor: RH §§4.2, 4.5, 5.4 (pp. 26, 33, 45), supporting framework. [Source bridge](RIVAS_HUELGA_BRIDGE.md#from-the-vacuum-to-a-port-with-gain-and-loss). Project: [Scientific synthesis](../science/README.md) · [Detuned synthesis](../science/detuned_reset.md) · [Bidirectional reset](../science/bidirectional_reset.md) · [Coverage theorem](../science/spatial_coverage.md#coverage-obstruction-a-coherent-state-in-an-unmonitored-interval) · [Closest work](../references/RELATED_WORK.md).
 
 

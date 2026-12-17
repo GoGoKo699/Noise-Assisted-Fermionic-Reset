@@ -1,0 +1,498 @@
+{
+  "sublattice": [
+    {
+      "n": 1,
+      "b": 0.25,
+      "odd_sites": 1,
+      "odd_observability_fraction": 1.0,
+      "free_endpoint_gramian": 4.0,
+      "event_probability": 0.9932620530009145,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.8,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 2,
+      "b": 0.25,
+      "odd_sites": 1,
+      "odd_observability_fraction": 0.47671537515008944,
+      "free_endpoint_gramian": 3.1397077490994634,
+      "event_probability": 0.9541355693537154,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.8888888888888884,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 3,
+      "b": 0.25,
+      "odd_sites": 2,
+      "odd_observability_fraction": 0.45802345975678965,
+      "free_endpoint_gramian": 4.076544892505331,
+      "event_probability": 0.8612401710279883,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.8382245937424211,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 8,
+      "b": 0.25,
+      "odd_sites": 4,
+      "odd_observability_fraction": 0.47913924314523104,
+      "free_endpoint_gramian": 3.992037897033811,
+      "event_probability": 0.48510754220252206,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7573724519921085,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 9,
+      "b": 0.25,
+      "odd_sites": 5,
+      "odd_observability_fraction": 0.4787608785628331,
+      "free_endpoint_gramian": 4.051730159805038,
+      "event_probability": 0.43840443226047254,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.73729694651325,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 16,
+      "b": 0.25,
+      "odd_sites": 8,
+      "odd_observability_fraction": 0.48525601362528503,
+      "free_endpoint_gramian": 4.0601676753709866,
+      "event_probability": 0.2739829666316095,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7265688095991383,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 17,
+      "b": 0.25,
+      "odd_sites": 9,
+      "odd_observability_fraction": 0.48622529370217893,
+      "free_endpoint_gramian": 4.07037945679488,
+      "event_probability": 0.2650256636430953,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7199161564093308,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 32,
+      "b": 0.25,
+      "odd_sites": 16,
+      "odd_observability_fraction": 0.49097488774402526,
+      "free_endpoint_gramian": 4.100316528939935,
+      "event_probability": 0.22675017236677286,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7246295790909643,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 33,
+      "b": 0.25,
+      "odd_sites": 17,
+      "odd_observability_fraction": 0.490766985291915,
+      "free_endpoint_gramian": 4.098354762659394,
+      "event_probability": 0.22703096043199533,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7215847735319206,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 64,
+      "b": 0.25,
+      "odd_sites": 32,
+      "odd_observability_fraction": 0.49394611529853155,
+      "free_endpoint_gramian": 4.135202778060244,
+      "event_probability": 0.22357890839765182,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7253906337420064,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 65,
+      "b": 0.25,
+      "odd_sites": 33,
+      "odd_observability_fraction": 0.49421596944956553,
+      "free_endpoint_gramian": 4.133783233390773,
+      "event_probability": 0.2237235040075194,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7238288155333228,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 128,
+      "b": 0.25,
+      "odd_sites": 64,
+      "odd_observability_fraction": 0.49620515628808043,
+      "free_endpoint_gramian": 4.169334832334158,
+      "event_probability": 0.22242006860222963,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7259165961220941,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 129,
+      "b": 0.25,
+      "odd_sites": 65,
+      "odd_observability_fraction": 0.4962274307733445,
+      "free_endpoint_gramian": 4.168453446294019,
+      "event_probability": 0.22234379868429,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.7251254257386563,
+      "localized_certified_bound": 0.00019708251327494718
+    },
+    {
+      "n": 1,
+      "b": 1.0,
+      "odd_sites": 1,
+      "odd_observability_fraction": 1.0,
+      "free_endpoint_gramian": 4.0,
+      "event_probability": 0.9996645373720975,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.5,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 2,
+      "b": 1.0,
+      "odd_sites": 1,
+      "odd_observability_fraction": 0.47671537515008944,
+      "free_endpoint_gramian": 3.1397077490994634,
+      "event_probability": 0.9811652963563389,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.6666666666666666,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 3,
+      "b": 1.0,
+      "odd_sites": 2,
+      "odd_observability_fraction": 0.45802345975678965,
+      "free_endpoint_gramian": 4.076544892505331,
+      "event_probability": 0.9435222227987722,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.5400000000000003,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 8,
+      "b": 1.0,
+      "odd_sites": 4,
+      "odd_observability_fraction": 0.47913924314523104,
+      "free_endpoint_gramian": 3.992037897033811,
+      "event_probability": 0.7737749465171758,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.4825009624908637,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 9,
+      "b": 1.0,
+      "odd_sites": 5,
+      "odd_observability_fraction": 0.4787608785628331,
+      "free_endpoint_gramian": 4.051730159805038,
+      "event_probability": 0.7539506791628443,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.4579392133387396,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 16,
+      "b": 1.0,
+      "odd_sites": 8,
+      "odd_observability_fraction": 0.48525601362528503,
+      "free_endpoint_gramian": 4.0601676753709866,
+      "event_probability": 0.6703400825911698,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.48174081892067,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 17,
+      "b": 1.0,
+      "odd_sites": 9,
+      "odd_observability_fraction": 0.48622529370217893,
+      "free_endpoint_gramian": 4.07037945679488,
+      "event_probability": 0.6650267659441707,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.46706878132800744,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 32,
+      "b": 1.0,
+      "odd_sites": 16,
+      "odd_observability_fraction": 0.49097488774402526,
+      "free_endpoint_gramian": 4.100316528939935,
+      "event_probability": 0.6421306252791827,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.48260946429712026,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 33,
+      "b": 1.0,
+      "odd_sites": 17,
+      "odd_observability_fraction": 0.490766985291915,
+      "free_endpoint_gramian": 4.098354762659394,
+      "event_probability": 0.6426827659734036,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.47545219702896857,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 64,
+      "b": 1.0,
+      "odd_sites": 32,
+      "odd_observability_fraction": 0.49394611529853155,
+      "free_endpoint_gramian": 4.135202778060244,
+      "event_probability": 0.6365849001001789,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.4841981333636296,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 65,
+      "b": 1.0,
+      "odd_sites": 33,
+      "odd_observability_fraction": 0.49421596944956553,
+      "free_endpoint_gramian": 4.133783233390773,
+      "event_probability": 0.6367971890384451,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.4802983660378902,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 128,
+      "b": 1.0,
+      "odd_sites": 64,
+      "odd_observability_fraction": 0.49620515628808043,
+      "free_endpoint_gramian": 4.169334832334158,
+      "event_probability": 0.6344131245873701,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.4851057235798607,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 129,
+      "b": 1.0,
+      "odd_sites": 65,
+      "odd_observability_fraction": 0.4962274307733445,
+      "free_endpoint_gramian": 4.168453446294019,
+      "event_probability": 0.6342748151106923,
+      "event_certified_bound": 0.0018163190522006176,
+      "min_localized_absorption": 0.4831747607124134,
+      "localized_certified_bound": 2.0772344073882765e-05
+    },
+    {
+      "n": 1,
+      "b": 4.0,
+      "odd_sites": 1,
+      "odd_observability_fraction": 1.0,
+      "free_endpoint_gramian": 4.0,
+      "event_probability": 0.9999999979388464,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.2,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 2,
+      "b": 4.0,
+      "odd_sites": 1,
+      "odd_observability_fraction": 0.47671537515008944,
+      "free_endpoint_gramian": 3.1397077490994634,
+      "event_probability": 0.9994364719618892,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.33333333333333315,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 3,
+      "b": 4.0,
+      "odd_sites": 2,
+      "odd_observability_fraction": 0.45802345975678965,
+      "free_endpoint_gramian": 4.076544892505331,
+      "event_probability": 0.9984204122460447,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.15340909090909124,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 8,
+      "b": 4.0,
+      "odd_sites": 4,
+      "odd_observability_fraction": 0.47913924314523104,
+      "free_endpoint_gramian": 3.992037897033811,
+      "event_probability": 0.9915110784537354,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.15735507005999372,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 9,
+      "b": 4.0,
+      "odd_sites": 5,
+      "odd_observability_fraction": 0.4787608785628331,
+      "free_endpoint_gramian": 4.051730159805038,
+      "event_probability": 0.9910049252371169,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.13884058172054153,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 16,
+      "b": 4.0,
+      "odd_sites": 8,
+      "odd_observability_fraction": 0.48525601362528503,
+      "free_endpoint_gramian": 4.0601676753709866,
+      "event_probability": 0.9859875131076954,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.16180570274147754,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 17,
+      "b": 4.0,
+      "odd_sites": 9,
+      "odd_observability_fraction": 0.48622529370217893,
+      "free_endpoint_gramian": 4.07037945679488,
+      "event_probability": 0.9855049424489639,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.14616127662878214,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 32,
+      "b": 4.0,
+      "odd_sites": 16,
+      "odd_observability_fraction": 0.49097488774402526,
+      "free_endpoint_gramian": 4.100316528939935,
+      "event_probability": 0.9835704493567516,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.16232697064319968,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 33,
+      "b": 4.0,
+      "odd_sites": 17,
+      "odd_observability_fraction": 0.490766985291915,
+      "free_endpoint_gramian": 4.098354762659394,
+      "event_probability": 0.9836341521396164,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.1537209136913134,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 64,
+      "b": 4.0,
+      "odd_sites": 32,
+      "odd_observability_fraction": 0.49394611529853155,
+      "free_endpoint_gramian": 4.135202778060244,
+      "event_probability": 0.9825555340376657,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.1634782349991429,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 65,
+      "b": 4.0,
+      "odd_sites": 33,
+      "odd_observability_fraction": 0.49421596944956553,
+      "free_endpoint_gramian": 4.133783233390773,
+      "event_probability": 0.9825816298715253,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.15875131568482953,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 128,
+      "b": 4.0,
+      "odd_sites": 64,
+      "odd_observability_fraction": 0.49620515628808043,
+      "free_endpoint_gramian": 4.169334832334158,
+      "event_probability": 0.9821352768073919,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.1644652386312603,
+      "localized_certified_bound": 2.563510912578971e-09
+    },
+    {
+      "n": 129,
+      "b": 4.0,
+      "odd_sites": 65,
+      "odd_observability_fraction": 0.4962274307733445,
+      "free_endpoint_gramian": 4.168453446294019,
+      "event_probability": 0.9821089294431813,
+      "event_certified_bound": 0.0015751849225663572,
+      "min_localized_absorption": 0.16162884980936093,
+      "localized_certified_bound": 2.563510912578971e-09
+    }
+  ],
+  "gap": [
+    {
+      "L": 1,
+      "n": 5,
+      "time": 0.012665147955292222,
+      "scaled_bump_residual": 9.797958971132712,
+      "no_event_overlap": 0.9996812471170263,
+      "true_overlap": 0.9996812471812868,
+      "min_filling_bias": 0.4998406235906434
+    },
+    {
+      "L": 2,
+      "n": 6,
+      "time": 0.0284965828994075,
+      "scaled_bump_residual": 12.727922061357857,
+      "no_event_overlap": 0.9991997008780055,
+      "true_overlap": 0.99919970178811,
+      "min_filling_bias": 0.499599850894055
+    },
+    {
+      "L": 3,
+      "n": 7,
+      "time": 0.05066059182116889,
+      "scaled_bump_residual": 15.999999999999996,
+      "no_event_overlap": 0.9985966461867655,
+      "true_overlap": 0.9985966479390793,
+      "min_filling_bias": 0.49929832396953966
+    },
+    {
+      "L": 8,
+      "n": 12,
+      "time": 0.2564692460946675,
+      "scaled_bump_residual": 20.630582526498827,
+      "no_event_overlap": 0.9974047770810216,
+      "true_overlap": 0.997404779862184,
+      "min_filling_bias": 0.498702389931092
+    },
+    {
+      "L": 16,
+      "n": 20,
+      "time": 0.915056939769863,
+      "scaled_bump_residual": 21.861761576036002,
+      "no_event_overlap": 0.9970509732189269,
+      "true_overlap": 0.9970509751630019,
+      "min_filling_bias": 0.49852548758150095
+    },
+    {
+      "L": 32,
+      "n": 36,
+      "time": 3.4480865308283075,
+      "scaled_bump_residual": 22.37714771411872,
+      "no_event_overlap": 0.9969788416699676,
+      "true_overlap": 0.9969788430610955,
+      "min_filling_bias": 0.49848942153054776
+    },
+    {
+      "L": 64,
+      "n": 68,
+      "time": 13.37756252777741,
+      "scaled_bump_residual": 22.599260117113946,
+      "no_event_overlap": 0.9969868268927401,
+      "true_overlap": 0.9969868274619995,
+      "min_filling_bias": 0.49849341373099976
+    }
+  ]
+}

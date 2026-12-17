@@ -5,6 +5,7 @@ Run the deterministic checks from the repository root:
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/check_model.py
+python verification/verify_spatial_coverage.py verification/spatial_coverage_results.json
 ```
 
 The script writes [results.json](results.json). The saved run used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0. It takes a few seconds in the recorded environment. These are floating-point consistency checks. See the [vacuum](../science/reset_theorem.md), [detuned](../science/detuned_reset.md) and [bidirectional](../science/bidirectional_reset.md) proofs for arbitrary lengths.
@@ -69,6 +70,14 @@ Its Poisson phase-flip trajectories are Gaussian. Projective-jump trajectories n
 For each case the Fock calculation uses the original boundary creation and annihilation operators. The separate dilation calculation constructs the passive unitary from the singular values of the one-body transfer and acts on Fock space through its exterior powers. The joint input contains coherence between even and odd system parity correlated with a reference qubit. The test also replaces all rotations by full swaps and compares the resulting channel output with the product target and the original reference marginal.
 
 Across 40 cases the maximum entry error between the Fock and dilation outputs was below 2e-15. The full-swap error was below 2e-16. The count distributions for the reference-free extremal input agreed with sums of independent Bernoulli variables below 9e-16, and shifted covariances in the full, unconditioned channel agreed with the one-particle equation below 3e-15. The 64-orbital checks verify the common-threshold and normalized mean bounds on specified attenuation spectra. They isolate the counting argument from the dynamics of the spatial chain.
+
+## Spatial coverage
+
+The [spatial-coverage verifier](verify_spatial_coverage.py) evaluates the time-integrated free Gramians from the path sine eigenbasis, the smallest probability of an event from the exact damped no-event matrix, and the sink-before-localization probabilities from an independent integrated-observable Lyapunov equation. It also constructs smooth compactly supported gap wavepackets, checks the band-edge residual and compares the no-event survival witness with the exact positive one-body killed semigroup. The shifted-covariance occupation test applies at five bath fillings, including both vacuum and full occupancy.
+
+The [saved results](spatial_coverage_results.json) cover 39 odd-sublattice cases with rates b = 0.25, 1, 4 through 129 sites and both parities, plus seven unmonitored-gap cases through gap length 64. In this run the smallest free odd observation fraction was 0.4580235 (the proof uses 0.375), the largest free endpoint Gramian was 4.169335 (the proof bound is 300), the smallest first-event probability was 0.2223438, and the smallest localized absorption probability was 0.1388406. The smallest filling-uniform gap witness was greater than 0.49848, above the analytic bound 49/128.
+
+These finite checks test the proof conventions and its most consequential steps. They neither optimize the dephaser locations nor establish scaling by fitting numerical data. See the [analytic theorem](../science/spatial_coverage.md) for all lengths and arbitrary-reference lift.
 
 ## Hosted mathematics
 
