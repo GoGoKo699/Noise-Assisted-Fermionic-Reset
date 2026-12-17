@@ -15,7 +15,7 @@ Keep the path Hamiltonian, unit hopping and independent onsite dephasing from th
 
 The target is the product state $`\tau_p=\mathrm{diag}(1-p,p)^{\otimes N}`$, with $`0\le p\le1`$. It commutes with every number-conserving Hamiltonian and each phase kick. At site 1 the boundary term fixes its occupation distribution. The reservoir population $`p`$ is independent of frequency. An energy-dependent Gibbs target for the hopping Hamiltonian requires a different reservoir model. The bath streams and dephasing records are inaccessible. The elapsed contact exposure is $`t`$, split into loss and injection exposures $`(1-p)t`$ and $`pt`$. The integrated sum of dephasing coefficients is $`t\sum_j\gamma_j`$.
 
-Define $`d_p(t)=\frac12\|\Phi_{p,t}-\mathcal R_p\|_\diamond`$ on the ordinary Fock matrix algebra, where $`\Phi_{p,t}=e^{t\mathcal L_p}`$ and $`\mathcal R_p(X)=\mathrm{Tr}(X)\tau_p`$. The joint target is $`\tau_p\otimes\rho_R`$ for every initial state with reference marginal $`\rho_R`$.
+Define $`d_p(t)=\frac12\Vert\Phi_{p,t}-\mathcal R_p\Vert_\diamond`$ on the ordinary Fock matrix algebra, where $`\Phi_{p,t}=e^{t\mathcal L_p}`$ and $`\mathcal R_p(X)=\mathrm{Tr}(X)\tau_p`$. The joint target is $`\tau_p\otimes\rho_R`$ for every initial state with reference marginal $`\rho_R`$.
 
 **Theorem.** For uniform rates $`\gamma_j=b/N`$ at fixed $`b>0`$, the reset time is
 
@@ -61,8 +61,8 @@ Compare the two dilations on an arbitrary purified system/reference input tensor
 
 ```math
 \begin{aligned}
-\|(e^G-I)|\Psi\rangle\|
-&\le \|G|\Psi\rangle\| \\
+\Vert(e^G-I)|\Psi\rangle\Vert
+&\le \Vert G|\Psi\rangle\Vert\\
 &\le \left(\sum_j\arcsin^2 a_j\right)^{1/2}\\
 &\le \frac{\pi}{2}\sqrt{\mathrm{Tr}(K_\omega^\dagger K_\omega)} .
 \end{aligned}
