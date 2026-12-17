@@ -24,6 +24,14 @@ Marko Žnidarič, *Relaxation times of dissipative many-body quantum systems*, *
 [Journal / DOI](https://doi.org/10.1103/PhysRevE.92.042143) · [arXiv:1507.07773v2](https://arxiv.org/abs/1507.07773v2).  
 Relevant locations: Sec. III.A, especially Eqs. (8)–(9), for the dephasing crossover; Sec. IV and Tables I–II for boundary-dissipation gap comparisons.
 
+### TSc21
+
+Scott R. Taylor and Antonello Scardicchio, *Subdiffusion in a one-dimensional Anderson insulator with random dephasing: Finite-size scaling, Griffiths effects, and possible implications for many-body localization*, **Physical Review B 103**, 184202 (2021).
+
+[Journal / DOI](https://doi.org/10.1103/PhysRevB.103.184202) · [arXiv:2007.13783](https://arxiv.org/abs/2007.13783).
+
+Relevant locations: Sec. II for the boundary-driven Anderson model with randomly positioned zero-rate sites and stationary resistance; the finite-size analysis treats rare insulating regions and subdiffusive transport.
+
 ### MEP16
 
 Mariya V. Medvedyeva, Fabian H. L. Essler, and Tomaž Prosen, *Exact Bethe Ansatz Spectrum of a Tight-Binding Chain with Dephasing Noise*, **Physical Review Letters 117**, 137202 (2016).  
@@ -114,3 +122,12 @@ Ruge Lin, *Boundary Memory Erasure*, scientific repository, inspected revision `
 [Pinned account](https://github.com/GoGoKo699/Boundary-Memory-Erasure/tree/7f9e4191fce6cdbec8119641caffadd6b5ad9553) · [Model](https://github.com/GoGoKo699/Boundary-Memory-Erasure/blob/7f9e4191fce6cdbec8119641caffadd6b5ad9553/science/model.md).  
 A different qutrit spin-order memory and complete-mixing task. Its drain/refill and filling-floor results are not assertions about the spinless model here.
 
+### QSSR
+
+Ruge Lin, *Quantum Single-Sink Reset*, scientific repository, inspected revision `747d0ebaa500746ebd0750d9589426d7f28e4652`.
+
+[Pinned static-design proof](https://github.com/GoGoKo699/Quantum-Single-Sink-Reset/blob/747d0ebaa500746ebd0750d9589426d7f28e4652/science/static-design.md).
+
+Nonuniform engineered nearest-neighbor couplings realize equal attenuation and fast complete reset without bulk dephasing. This is a different control model from the fixed uniform path here.
+
+The later [exact Gaussian action frontier](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/blob/6fbc469231d083ecb2c17afd408a81f813f019ab/science/universal-frontier.md) in FRC includes a Gaussian twirl and allows global controls. It strengthens the original action comparison but does not classify the number of noise locations for a specified local chain.

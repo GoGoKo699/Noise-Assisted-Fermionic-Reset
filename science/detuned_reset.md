@@ -33,7 +33,7 @@ Set $`h_N`$ to the real tridiagonal Jacobi matrix with hopping one and onsite va
 ```math
  K_t=e^{[-ih_N-(P+\Gamma)/2]t}.
 ```
-For any normalized input the derivative of $`\|K_t\psi\|^2`$ is at most $`-(b_-/N)\|K_t\psi\|^2`$. This gives a conditional mean interval duration at most $`N/b_-`$ up to either kind of event. The phase-flip unraveling for the many-body lower bound is used separately.
+For any normalized input the derivative of $`\Vert K_t\psi\Vert^2`$ is at most $`-(b_-/N)\Vert K_t\psi\Vert^2`$. This gives a conditional mean interval duration at most $`N/b_-`$ up to either kind of event. The phase-flip unraveling for the many-body lower bound is used separately.
 
 Assume there exists a real energy interval $`I`$ of length at least $`L\gt 0`$ such that for every $`E\in I`$, all real transfer subproducts built from
 ```math
@@ -60,7 +60,7 @@ On the tail, write $`A=EI-h_{\rm tail}`$ and $`W=\Gamma_{\rm tail}/2`$. For none
 ```
 where $`\lambda_\nu`$ are the real eigenvalues of $`W^{-1/2}AW^{-1/2}`$. Thus cancellations in the complex numerator cannot spoil a lower bound from the real determinant.
 
-For the tail of length $`m=N-j`$, let $`q_k`$ be the determinant of the first $`k`$ sites of that tail, with $`q_{-1}=0,q_0=1`$. The recurrence $`q_k=(E-v_{j+k})q_{k-1}-q_{k-2}`$ implies $`B^{-1}\le\|(q_k,q_{k-1})\|\le B`$. Differentiating it gives the identity
+For the tail of length $`m=N-j`$, let $`q_k`$ be the determinant of the first $`k`$ sites of that tail, with $`q_{-1}=0,q_0=1`$. The recurrence $`q_k=(E-v_{j+k})q_{k-1}-q_{k-2}`$ implies $`B^{-1}\le\Vert(q_k,q_{k-1})\Vert\le B`$. Differentiating it gives the identity
 ```math
  q_m' q_{m-1}-q_m q_{m-1}'=\sum_{k=0}^{m-1}q_k^2.
 ```

@@ -18,6 +18,8 @@ The [detuned theorem](detuned_reset.md) gives the same complete reset order for 
 
 The [bidirectional-port theorem](bidirectional_reset.md) keeps the same total boundary rate but lets the reservoir add particles as well as remove them. Weak independent dephasing again achieves the same complete reset order for the product state at the reservoir filling. A dilation comparison replaces the vacuum projection in the upper proof. In the converse, two number measurements control the effect of the equilibrium filling fluctuations.
 
+The [spatial coverage theorem](spatial_coverage.md) shows that dephasing restricted to odd sites still gives the complete reset order on the clean path, at any bath filling. In contrast an interval with no phase bath and no sink forces a waiting time at least proportional to the square of the interval length. This gives a necessary dephaser count of order at least the square root of N/log N for the fast fixed-error reset law. It is not yet a matching count characterization.
+
 ## Follow the argument
 
 | Scientific question | Authoritative account |
@@ -27,6 +29,7 @@ The [bidirectional-port theorem](bidirectional_reset.md) keeps the same total bo
 | Which static detunings and nonuniform dephasing rates retain the reset order? | [Detuned reset](detuned_reset.md) |
 | Why does particle survival control an arbitrary reference-entangled register, and why is the logarithm necessary? | [Complete reset theorem](reset_theorem.md) |
 | What changes when the port injects particles as well as removing them? | [Bidirectional boundary reset](bidirectional_reset.md) |
+| Can the number of local phase baths be reduced, and what spatial coverage is necessary? | [Sublattice construction and gap obstruction](spatial_coverage.md) |
 | Which exact coherent state forces a cubic native waiting time? | [Native coherent comparison](native_comparator.md) |
 | What does the result mean for initialization and resource accounting? | [Physical interpretation](interpretation.md) |
 | Which ingredients are inherited and what operational statement is added? | [Related work](../references/RELATED_WORK.md) |
@@ -35,6 +38,8 @@ The [bidirectional-port theorem](bidirectional_reset.md) keeps the same total bo
 ## Proof in one paragraph
 
 In a one-particle representation, an unobserved dephasing jump localizes the surviving particle to a site. The endpoint Green function has an exact tridiagonal formula. Integrating a fixed central frequency band proves that, from every site, absorption at the sink occurs before the next localization with a probability bounded below independently of $`N`$. A regenerative estimate gives an $`O_b(N)`$ absorption time for every coherent one-particle input. Iteration reduces the expected remaining particle count below $`\epsilon^2`$ in $`O_b(N\log(N/\epsilon))`$ time. Gentle vacuum projection then gives the full reference-sensitive channel bound. A separate, equivalent phase-flip representation transfers the established Gaussian determinant barrier and proves the matching lower order.
+
+For the odd-site construction, the first event is not uniformly frequent at each instant: free sublattice observability and endpoint admissibility give an integrated event probability even in the killed evolution. The gap obstruction uses an approximate band-edge eigenvector as a worst-input witness, independent of how much dephasing is supplied elsewhere.
 
 The two representations are mathematical descriptions of the same unobserved noise. No localization outcomes or phase-flip records are supplied to a controller.
 

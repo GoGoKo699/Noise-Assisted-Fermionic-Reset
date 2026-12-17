@@ -1,6 +1,6 @@
 # Noise Assisted Fermionic Reset
 
-**Can weak phase noise make a quantum chain erase every input quickly, even when its onsite energies vary?** A clean or periodically detuned fermion chain with one boundary loss port can retain coherent information for cubic time in its length. Adding independent, unobserved onsite dephasing above an inverse-length rate floor makes complete reset take order $`N\log N`$ at fixed global accuracy.
+**How much spatially distributed phase noise is needed to reset a quantum chain quickly?** A clean or periodically detuned fermion chain with one boundary loss port can retain coherent information for cubic time in its length. Adding independent, unobserved onsite dephasing makes complete reset take order $`N\log N`$ at fixed global accuracy. On the clean path this speed persists when every even-site phase bath is removed; concentrating noise on too few sites cannot work.
 
 For $`N`$ modes, unit nearest-neighbor hopping, unit vacuum loss at one endpoint, and onsite dephasing rate $`\gamma=b/N`$ with fixed $`b>0`$, the reset time of this uniform device is
 
@@ -17,6 +17,8 @@ Error is half the diamond distance from global vacuum replacement. The guarantee
 | Weak-noise complete reset: $`\Theta_b(N\log(N/\epsilon))`$ | Static local dynamics erase the whole register and its reference correlations. | [Reset theorem](science/reset_theorem.md) |
 | Identical coherent chain: $`\Omega(N^3\log(1/\epsilon))`$ | A band-edge mode makes the native noiseless device slow in the worst case. | [Native comparison](science/native_comparator.md) |
 | Periodic detuning, bounded-total defects and uneven noise | The complete reset order persists, including when some sites have fixed-strength dephasing. | [Detuned reset theorem](science/detuned_reset.md) |
+| Odd-site noise, even sites undamped | The same complete reset order uses only half the phase baths, uniformly in reservoir filling. | [Spatial coverage](science/spatial_coverage.md) |
+| Unmonitored interval of length L | Complete reset requires at least a time proportional to the square of its length, regardless of the rates outside it. | [Coverage obstruction](science/spatial_coverage.md#coverage-obstruction-a-coherent-state-in-an-unmonitored-interval) |
 | Any fixed rate window $`0\lt b_-\le b\le b_+\lt \infty`$ | Constant-factor rate error preserves the reset order. | [Uniform absorption](science/absorption.md) |
 
 The logarithmic lower bound is inherited from the Gaussian loss-action frontier in [Fermionic Reset Complexity](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/tree/7cc91ccf5f1e7b503a95105b6d0b6885e1088349). The contribution here is attaining that order autonomously with a uniform nearest-neighbor chain, one continuously active sink, and bounded total phase-noise strength. [Relationship to earlier work](references/RELATED_WORK.md)
@@ -39,9 +41,21 @@ At $`b=1`$, one explicit pair of finite-size bounds is
 
 The constants are deliberately conservative. The theorem identifies the scaling, without claiming an optimal finite-size prefactor or a cutoff profile.
 
+## How many sites need phase noise?
+
+On the fixed clean path, weak dephasing only at odd-numbered sites retains the optimal reset order for every bath occupation. A finite-time free-evolution estimate shows that every initial state either visits the lossy boundary or encounters the observed sublattice. Accounting for the actual no-event dynamics gives a uniform probability of a physical event. The same endpoint-resolvent argument then controls the remaining absorption time.
+
+Conversely, an unmonitored interval supports a slowly evolving band-edge wavepacket. For m dephased sites, at fixed global error at most one quarter, the longest such interval gives the necessary condition for retaining the fast order
+
+```math
+m=\Omega\!\left(\sqrt{\frac{N}{\log N}}\right).
+```
+
+The [spatial coverage theorem](science/spatial_coverage.md) uses no access to bath records and no restriction on the rate outside the unmonitored interval. Whether substantially fewer than half the sites suffice remains open. Nonuniform engineered hopping is a different control model.
+
 ## Read the science
 
-Start with the [scientific overview](science/README.md) and the [detuned reset theorem](science/detuned_reset.md). The [model](science/model.md), [uniform-chain absorption proof](science/absorption.md), and [complete reset theorem](science/reset_theorem.md) give the clean-chain proof and the common channel bounds. The [physical interpretation](science/interpretation.md) explains the resources, the role of independent noise, and the distinction between excitation transfer and erasing arbitrary quantum information. The [reference list](references/REFERENCES.md) identifies the primary precedents and pinned scientific accounts.
+Start with the [scientific overview](science/README.md), the [spatial coverage theorem](science/spatial_coverage.md) and the [detuned reset theorem](science/detuned_reset.md). The [model](science/model.md), [uniform-chain absorption proof](science/absorption.md), and [complete reset theorem](science/reset_theorem.md) give the clean-chain proof and the common channel bounds. The [physical interpretation](science/interpretation.md) explains the resources, the role of independent noise, and the distinction between excitation transfer and erasing arbitrary quantum information. The [reference list](references/REFERENCES.md) identifies the primary precedents and pinned scientific accounts.
 
 The [LLM reading guide](llms.txt) maps questions to authoritative files.
 
@@ -54,13 +68,14 @@ The [learning route](learning/README.md) uses Rivas and Huelga, *Open Quantum Sy
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/check_model.py
+python verification/verify_spatial_coverage.py verification/spatial_coverage_results.json
 ```
 
-The [verification guide](verification/README.md) describes the tested domains and [saved results](verification/results.json). Checks cover full Fock evolution, reference inputs, the resolvent, phase flips, uneven rates, onsite defects and the staggered coherent comparator. The bidirectional checks independently compare full Fock evolution with the fermionic dilation, including parity-odd matrix elements and both endpoint fillings.
+The [verification guide](verification/README.md) describes the tested domains and [saved results](verification/results.json). Checks cover full Fock evolution, reference inputs, the resolvent, phase flips, uneven rates, onsite defects and the staggered coherent comparator. The bidirectional checks independently compare full Fock evolution with the fermionic dilation, including parity-odd matrix elements and both endpoint fillings. The spatial-coverage checks test both chain-length parities, the free endpoint observation, the competing-event probabilities, and the gap wavepacket witness at arbitrary filling.
 
 ## Scope
 
-Hopping strengths are uniform, the phase baths are independent and Markovian, and the loss bath is ideal vacuum. In the clean specialization the per-site noise rate is $`b/N`$, while the sum of dephasing coefficients is $`b`$. In the detuned theorem the sum of the local dephasing rates stays bounded and every site has an inverse-length lower bound. All loss and dephasing evolution counts in the elapsed-time cost. There are no bath records, feedback, auxiliary register or active mode permutations.
+Hopping strengths are uniform, the phase baths are independent and Markovian, and the loss bath is ideal vacuum. In the clean specialization the per-site noise rate is $`b/N`$, while the sum of dephasing coefficients is $`b`$. In the detuned theorem the sum of the local dephasing rates stays bounded and every site has an inverse-length lower bound. The spatial-coverage extension assumes clean uniform hopping and permits zero rates on alternate sites; its coverage converse permits arbitrary nonnegative static rates. All loss and dephasing evolution counts in the elapsed-time cost. There are no bath records, feedback, auxiliary register or active mode permutations.
 
 The vacuum result attains the loss-action order of the randomized quadratic class. The bidirectional result establishes the reset order for the stated single-port architecture and a frequency-independent reservoir occupation. Interacting controls have a different vacuum reset frontier. The native coherent comparison gives a cubic lower bound. Extensive nonperiodic disorder, thermalization to a Gibbs state of the hopping Hamiltonian and bath-generation costs require separate analysis.
 

@@ -76,12 +76,23 @@
     {
       "path": "README.md",
       "index": 13,
+      "source_sha256": "3a7c1cb49de8dda640556805d345681a4f6368d40315e3bc936d1270705b14b9",
+      "required_text": [
+        "m",
+        "Ω",
+        "N",
+        "log"
+      ]
+    },
+    {
+      "path": "README.md",
+      "index": 14,
       "source_sha256": "414b28dc2cc651c68fadd59a2127422c0461058337fad44c45a0da4544172c57",
       "expected_text": "b\n  \n    /\n  \n  N"
     },
     {
       "path": "README.md",
-      "index": 14,
+      "index": 15,
       "source_sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
       "expected_text": "b"
     },
@@ -194,6 +205,35 @@
       "expected_text": "t\n    \n      N\n      ,\n      b\n    \n  \n  (\n  ϵ\n  )\n  =\n  \n    Θ\n    b\n  \n  \n    \n  \n  \n    (\n    N\n    log\n    ⁡\n    \n      N\n      ϵ\n    \n    )\n  \n  ,\n  \n    \n  \n  N\n  ≥\n  1\n  ,\n  \n    \n  \n  0\n  <\n  ϵ\n  ≤\n  \n    1\n    2\n  \n  ."
     },
     {
+      "path": "science/bidirectional_reset.md",
+      "index": 18,
+      "source_sha256": "1ba9e2ccc423e49a03aa6461206642603f266eae2ee163e46cad06c4984b5924",
+      "required_text": [
+        "Θ",
+        "log",
+        "≤"
+      ]
+    },
+    {
+      "path": "science/bidirectional_reset.md",
+      "index": 78,
+      "source_sha256": "96b969a6df16d05c40783bbab6ec152c786681299e298401ab1a90748b04dbc6",
+      "required_text": [
+        "π",
+        "Tr",
+        "≤"
+      ]
+    },
+    {
+      "path": "science/bidirectional_reset.md",
+      "index": 94,
+      "source_sha256": "b9893f0299f971fd0ab9bd9cdd05361e3e8eba491df60cbb9c450feea44085bd",
+      "required_text": [
+        "δ",
+        "≥"
+      ]
+    },
+    {
       "path": "science/reset_theorem.md",
       "index": 6,
       "source_sha256": "eae959a3aba32bc6458d926d42a12720db972e44487ca1b898e927446e544cc6",
@@ -296,32 +336,47 @@
       "expected_text": "a\n    b\n  \n  ≥\n  \n    a\n    \n      \n        b\n        +\n      \n    \n  \n  ,\n  \n    \n  \n  \n    C\n    b\n  \n  ≤\n  \n    \n      1\n      +\n      \n        a\n        \n          \n            b\n            +\n          \n        \n        \n          −\n          1\n        \n      \n    \n    \n      b\n      −\n    \n  \n  ."
     },
     {
-      "path": "science/bidirectional_reset.md",
-      "index": 18,
-      "source_sha256": "1ba9e2ccc423e49a03aa6461206642603f266eae2ee163e46cad06c4984b5924",
+      "path": "science/spatial_coverage.md",
+      "index": 6,
+      "source_sha256": "88978c117bb32216c151dcbd19b91e7a69b5a482d29553d74f3ae0b4a7886c1b",
       "required_text": [
+        "t",
         "Θ",
         "log",
-        "≤"
+        "N",
+        "14"
       ]
     },
     {
-      "path": "science/bidirectional_reset.md",
-      "index": 78,
-      "source_sha256": "96b969a6df16d05c40783bbab6ec152c786681299e298401ab1a90748b04dbc6",
+      "path": "science/spatial_coverage.md",
+      "index": 8,
+      "source_sha256": "a9426c3d517cb6826c5b218121734cd94c187a9ebf2aedf13aa8b2c88e6e46ad",
       "required_text": [
-        "π",
-        "Tr",
-        "≤"
+        "t",
+        "L",
+        "32",
+        "π"
       ]
     },
     {
-      "path": "science/bidirectional_reset.md",
-      "index": 94,
-      "source_sha256": "b9893f0299f971fd0ab9bd9cdd05361e3e8eba491df60cbb9c450feea44085bd",
+      "path": "science/spatial_coverage.md",
+      "index": 10,
+      "source_sha256": "3a7c1cb49de8dda640556805d345681a4f6368d40315e3bc936d1270705b14b9",
       "required_text": [
-        "δ",
-        "≥"
+        "m",
+        "Ω",
+        "N",
+        "log"
+      ]
+    },
+    {
+      "path": "science/spatial_coverage.md",
+      "index": 70,
+      "source_sha256": "195c8a1c85111b8dbf3368fda0ce281e1de7063fd48f8c3eae2801a051eab60b",
+      "required_text": [
+        "49",
+        "64",
+        "128"
       ]
     }
   ]

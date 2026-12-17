@@ -57,6 +57,12 @@ With hopping angular frequency $`J`$ and matched loss rate $`\kappa=J`$, rescali
 
 In the bidirectional version the same port has injection and loss fractions p and 1−p of its fixed total rate. Both contribute to contact exposure and neither provides a record. Its target is the product distribution at filling p. The added assumption is a frequency-independent reservoir occupation over the hopping band.
 
+## Spatial coverage and the noise budget
+
+A phase bath is an independent onsite number-dephasing term, not a global phase fluctuation. Its coefficient and its presence at a particular site are distinct resources. On the clean path the [odd-sublattice architecture](spatial_coverage.md) uses only the ceiling of N/2 independent local phase baths while retaining the same elapsed reset order, with the total dephasing strength bounded. It therefore removes half the individual noise interfaces without introducing active mode control.
+
+An unmonitored interval has a different failure mode from the extended coherent slow eigenmode: a smooth band-edge packet confined to the gap changes by an order-one amount only on the squared-length time scale. Increasing dephasing strength outside the interval does not remove that obstruction. To preserve the fast reset order the number of sites carrying dephasing must grow at least as the square root of N/log N at fixed error. This is a necessary count within the clean **fixed uniform hopping** model, not a matching count frontier. The positive rate floor in the detuned theorem remains a separate sufficient condition. An engineered nonuniform exchange chain can spread loss rapidly without any phase bath.
+
 ## How to read the comparison
 
 The clean and detuned noisy chains have a matching reset law. For both the clean and the defect-free staggered chain with dephasing removed, an explicit long-lived eigenmode gives a cubic lower bound. This establishes the autonomous speedup without assuming that an inverse spectral gap automatically equals a complete mixing time. The [native comparison](native_comparator.md) states precisely which upper and lower conclusions are proved.
