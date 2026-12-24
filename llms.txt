@@ -1,14 +1,26 @@
 # Noise Assisted Fermionic Reset
 
-Question: Can independent onsite dephasing enable complete reset through one boundary port in the presence of static detuning, heterogeneous noise and bath injection? How many sites need independent dephasing?
+How quickly can a single boundary port erase a fermionic register, including its correlations with an arbitrary reference? The two results below have different hopping laws and dephasing budgets. Both use static generators and inaccessible bath records.
 
-Main result: For unit uniform hopping and unit endpoint loss, independent onsite number dephasing gamma=b/N with fixed b>0 yields complete vacuum-replacement half-diamond reset time Theta_b[N log(N/epsilon)] for N>=1 and 0<epsilon<=1/2. Constants are uniform on fixed positive compact b intervals. Arbitrary inputs and references are allowed. The same complete law holds for periodic onsite profiles with bounded-total static defects when independent rate gamma_j is at least b_minus/N at every site and the sum of the rates is at most b_plus. The clean and defect-free staggered coherent comparators have a native lower bound Omega[N^3 log(1/epsilon)] for both chain-length parities.
+## Critical long-range interval
 
-Bidirectional port: With total contact rate one, injection fraction p and loss fraction 1-p, the target is the product state with independent occupation p, for every 0<=p<=1. The same complete reset order holds uniformly in p for 0<epsilon<=1/4 under the clean or bounded-transfer hypotheses. Half-diamond control follows from a parity-dressed Gaussian dilation on the full matrix algebra. A total-count witness yields N log[N/(1+sqrt(N min(p,1-p)))]-O(N) at fixed error. The matched clean or defect-free staggered coherent comparison still gives a cubic lower bound.
+Use real hopping r^(-3/2) at every separation r, unit dephasing D[n_j] at every site, and unit vacuum loss D[c_1] only. The summed dephasing coefficient is N. Use natural logs. For t0 = 2 N^2 / pi^2 and b_N = t0 / log N, the half-diamond distance to vacuum replacement at t0 + s b_N tends to 1 - exp(-A exp(-s)) for fixed real s, with A approximately 1.2791649223. The limiting error at t0 is about 0.72173042. At error one quarter the time is t0 + (1.49210678... + o(1)) b_N. These are fixed-error asymptotics.
 
-Spatial coverage: On the clean unit-hopping path dephasing only odd sites, at rate b/N for fixed b>0, retains Theta_b[N log(N/epsilon)] half-diamond reset time for 0<epsilon<=1/4 uniformly in bath filling. An unmonitored interval of length L excluding site 1 gives a lower bound (L+1)^2/(32 pi^2) at error <=1/4 independently of the other dephasing rates. Thus retaining O(N log N) near-optimal fixed-error time requires at least order sqrt(N/log N) sites with dephasing. These are separated sufficiency and necessity statements, not a matching site-count frontier. Engineered nonuniform hopping is outside the converse.
+- science/critical_reset.md gives the theorem, covariance generator, coherent corrections, isolated pole, spectral weight and uniform remainder. The actual covariance and both squared-hopping networks share the expansion N^2 lambda = (pi^2/2) log N - 2.25138354... + O(1/log N). Their normalized slow weights tend to 8/pi^2. They differ at finite sizes.
+- science/extinction.md proves the full-input bound Var(K) <= M - Tr(C^2) <= M for M = E K, the witness M/(1+M), the maximizing input for the nonempty event, the arbitrary-reference estimate and Poisson limit. A finite-time Gaussian factorization of the averaged state can give the wrong vacuum probability.
+- https://github.com/GoGoKo699/Dephased-Spin-Transport/blob/main/science/critical-interval.md gives the static interval proof. A long spin exchange and a fermion hop have different signs when crossing an odd number of occupied sites. The steady two-terminal spin theorem has a separate model and observable.
+- verification/check_reset.py and verification/critical_results.json compare finite Fock dynamics, factorial matrices, decay rates and slow weights with the bare and contact-corrected predictions.
 
-Authoritative routes:
+## Nearest-neighbor path
+
+Vacuum reset. For unit uniform hopping and unit endpoint loss, independent onsite number dephasing gamma=b/N with fixed b>0 yields complete vacuum-replacement half-diamond reset time Theta_b[N log(N/epsilon)] for N>=1 and 0<epsilon<=1/2. Constants are uniform on fixed positive compact b intervals. Arbitrary inputs and references are allowed. The same complete law holds for periodic onsite profiles with bounded-total static defects when independent rate gamma_j is at least b_minus/N at every site and the sum of the rates is at most b_plus. The clean and defect-free staggered coherent comparators have a native lower bound Omega[N^3 log(1/epsilon)] for both chain-length parities.
+
+Bidirectional port. With total contact rate one, injection fraction p and loss fraction 1-p, the target is the product state with independent occupation p, for every 0<=p<=1. The same complete reset order holds uniformly in p for 0<epsilon<=1/4 under the clean or bounded-transfer hypotheses. Half-diamond control follows from a parity-dressed Gaussian dilation on the full matrix algebra. A total-count witness yields N log[N/(1+sqrt(N min(p,1-p)))]-O(N) at fixed error. The matched clean or defect-free staggered coherent comparison still gives a cubic lower bound.
+
+Spatial coverage. On the clean unit-hopping path dephasing only odd sites, at rate b/N for fixed b>0, retains Theta_b[N log(N/epsilon)] half-diamond reset time for 0<epsilon<=1/4 uniformly in bath filling. An unmonitored interval of length L excluding site 1 gives a lower bound (L+1)^2/(32 pi^2) at error <=1/4 independently of the other dephasing rates. Thus retaining O(N log N) fixed-error time requires at least order sqrt(N/log N) sites with dephasing. A gap remains between the necessary and sufficient site counts. Engineered nonuniform hopping is outside the converse.
+
+## Further reading by topic
+
 - README.md — question, results, scope and reproduction.
 - science/README.md — connected scientific route.
 - science/model.md — CAR/spin convention, GKSL normalization, ordinary diamond norm, independent baths, resources, occupation closure and two unravelings.
@@ -19,22 +31,23 @@ Authoritative routes:
 - science/spatial_coverage.md — free sublattice and endpoint observation, actual no-event bound, semidefinite tail determinant, regenerative proof and unmonitored-gap occupation witness.
 - science/native_comparator.md — analytic band-edge root and a cubic coherent reset lower bound.
 - science/interpretation.md — mechanism, resource meaning and operational limits.
-- references/RELATED_WORK.md — inherited model/transport/resolvent tools, known reset lower, and the new autonomous complete-reset consequence.
+- references/RELATED_WORK.md — inherited model/transport/resolvent tools, known reset lower, and the autonomous and long-range results.
 - references/REFERENCES.md — primary versions and pinned public sources.
-- learning/README.md — single-anchor reading route.
-- learning/RIVAS_HUELGA_BRIDGE.md — verified Rivas–Huelga (2012) locators, worked channel example and project-specific derivations.
-- learning/MILESTONES.md — exactly 30 dependency-ordered understanding targets: 14 background and 16 contribution.
+- learning/README.md — reading routes for both rate regimes.
+- learning/LANDI_BRIDGE.md — Landi, Poletti and Schaller, arXiv:2104.14350v4, Sections II.B, II.D, II.J, III.A, III.B, III.G, IV.A and IV.E. Worked reference example, absorption, determinant bound, critical profile and particle counting.
+- learning/MILESTONES.md — 30 targets in dependency order. M01–M14 cover background, M15–M22 the path, and M23–M30 the interval and final synthesis.
 - verification/README.md — commands, tested domains and finite-check limits.
 - verification/check_model.py — deterministic numerical diagnostics.
 - verification/results.json — actual saved finite outputs.
-- verification/verify_spatial_coverage.py — free observation, damped events, absorption and gap witnesses; verification/spatial_coverage_results.json holds saved outputs.
+- verification/verify_spatial_coverage.py — free observation, damped events, absorption and gap witnesses. The file verification/spatial_coverage_results.json holds saved outputs.
 
-Essential distinctions:
+## Scope of the nearest-neighbor results
+
 1. The averaged many-body dephasing channel need not be Gaussian. Its occupation matrix still closes for arbitrary inputs.
-2. The upper uses projective one-particle jumps; the lower uses a different exact phase-flip unraveling. No bath record is accessible to the device.
-3. The determinant/logarithmic Gaussian reset obstruction and familiar noise-assisted transport mechanisms are inherited; the new estimate supplies a local autonomous attainment.
+2. The upper bound uses one-particle projector jumps. The lower bound uses a different exact phase-flip unraveling. No bath record is accessible to the device.
+3. The determinant/logarithmic Gaussian reset obstruction and familiar noise-assisted transport mechanisms are inherited. The new estimate supplies a local autonomous attainment.
 4. The uniform generator has bounded per-bond hopping and bounded summed dephasing coefficient. Its total Hamiltonian strength grows with chain length.
-5. The dephaser count and summed rate are separate resources; the clean-path odd-only result avoids the all-site rate floor, but it does not extend automatically to detuned chains.
+5. The dephaser count and summed rate are separate resources. The clean-path odd-only result avoids the all-site rate floor, but it does not extend automatically to detuned chains.
 6. The detuning result treats periodic backgrounds with bounded-total defects or another verified bounded-transfer band. The coherent comparator uses a defect-free period-two profile. No heat or work calculation enters the physical resource account.
 
-The repository serves as a scientific record and a guide for self-directed learning. Contact: Ruge Lin, gogoko699@gmail.com.
+This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at gogoko699@gmail.com.

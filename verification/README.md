@@ -79,6 +79,29 @@ The [saved results](spatial_coverage_results.json) cover 39 odd-sublattice cases
 
 These finite checks test the proof conventions and its most consequential steps. They neither optimize the dephaser locations nor establish scaling by fitting numerical data. See the [analytic theorem](../science/spatial_coverage.md) for all lengths and arbitrary-reference lift.
 
+## Critical long-range hopping
+
+Run the following command from the root for the [saved run](critical_results.json). Omitting the size list stops at 128.
+
+```sh
+python verification/check_reset.py --sizes 8 16 32 64 128 256
+```
+
+The [script](check_reset.py) evolves the full Fock Lindbladian at 2 through 5 sites and three times per size. It checks the one-body equation, every particle and hole comparison, the count inequalities and the minimum eigenvalue of the vacuum effect. At five sites and time 12.5, the actual variance is 0.669151 against a bound of 0.902227. Gaussian factorization overestimates the vacuum probability by 0.054055. Replacing fermion hops by spin exchanges changes the mean from 1.247531 to 1.274966.
+
+The table reports rate times N squared and the slow coefficient in the mean divided by N. Both static networks have unit killing. The contact version includes the 3/2 damping on incident edges. For the actual generator a matrix-free solve uses the identity as starting vector and a transpose pairing for the weight. A separate dense left/right calculation checks this pairing at eight sites.
+
+| Modes | Actual rate | Bare | Contact | Actual weight | Bare | Contact |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 3.58562 | 4.78476 | 4.30768 | 0.95708 | 0.96130 | 0.95684 |
+| 16 | 5.41138 | 7.32963 | 6.69278 | 0.94643 | 0.94613 | 0.94850 |
+| 32 | 8.01240 | 10.56822 | 9.85604 | 0.93674 | 0.92743 | 0.93380 |
+| 64 | 11.43220 | 14.32324 | 13.64204 | 0.92428 | 0.90694 | 0.91444 |
+| 128 | 15.52582 | 18.34706 | 17.77624 | 0.90833 | 0.88740 | 0.89402 |
+| 256 | 20.00029 | 22.42740 | 21.99640 | 0.89065 | 0.87086 | 0.87581 |
+
+All reported eigenpair residuals were below 2e−13. The finite calculations check signs, rates, normalization and the distinction between the three models. The [spectral proof](../science/critical_reset.md) gives the uniform remainder. The [count proof](../science/extinction.md) establishes the limit in half-diamond norm.
+
 ## Hosted mathematics
 
 The [read-only capture workflow](../.github/workflows/hosted-math.yml) opens the exact proposed GitHub revision at desktop and narrower widths. It compares each accessible MathML structure with MathJax compiled from that same source, checks expression text and display geometry, and retains HTML, screenshots and reports as a CI artifact. The [capture helpers](hosted_math/capture_hosted_math.cjs) and [text checker](hosted_math/check_rendered_math.py) can also run locally with Playwright, Chromium and MathJax. The workflow uses pinned actions, grants only content read access, and does not execute on external-fork pull requests.

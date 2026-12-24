@@ -20,6 +20,10 @@ The [bidirectional-port theorem](bidirectional_reset.md) keeps the same total bo
 
 The [spatial coverage theorem](spatial_coverage.md) shows that dephasing restricted to odd sites still gives the complete reset order on the clean path, at any bath filling. In contrast an interval with no phase bath and no sink forces a waiting time at least proportional to the square of the interval length. This gives a necessary dephaser count of order at least the square root of N/log N for the fast fixed-error reset law. It is not yet a matching count characterization.
 
+## Critical long-range hopping
+
+A separate unit-rate problem has real inverse-three-halves hopping and a single vacuum sink. The [critical spectral calculation](critical_reset.md) gives a quadratic cutoff time with leading coefficient 2/π² and a window smaller by a factor of log N. The [count and reference proof](extinction.md) identifies the entire error curve. Its factorial-moment comparison works after averaging over the noise. Both the Hamiltonian and the total dephasing budget differ from the path above.
+
 ## Follow the argument
 
 | Scientific question | Authoritative account |
@@ -35,7 +39,7 @@ The [spatial coverage theorem](spatial_coverage.md) shows that dephasing restric
 | Which ingredients are inherited and what operational statement is added? | [Related work](../references/RELATED_WORK.md) |
 | Which finite identities and examples can be reproduced? | [Verification](../verification/README.md) |
 
-## Proof in one paragraph
+## Nearest-neighbor proof in one paragraph
 
 In a one-particle representation, an unobserved dephasing jump localizes the surviving particle to a site. The endpoint Green function has an exact tridiagonal formula. Integrating a fixed central frequency band proves that, from every site, absorption at the sink occurs before the next localization with a probability bounded below independently of $`N`$. A regenerative estimate gives an $`O_b(N)`$ absorption time for every coherent one-particle input. Iteration reduces the expected remaining particle count below $`\epsilon^2`$ in $`O_b(N\log(N/\epsilon))`$ time. Gentle vacuum projection then gives the full reference-sensitive channel bound. A separate, equivalent phase-flip representation transfers the established Gaussian determinant barrier and proves the matching lower order.
 
