@@ -226,7 +226,7 @@ Section numbers refer to Landi, Poletti and Schaller, [*Non-equilibrium boundary
 
 **Target** Use the odd-sublattice oscillations and endpoint estimate to obtain an event in the actual damped dynamics. In the opposite direction, construct a long-lived wave packet inside an interval free of phase noise and the sink.
 
-**Connection** M15, M18 and M21 distinguish sufficient odd-site coverage from the necessary count $`\Omega(\sqrt{N/\log N})`$. The gap between these bounds remains open.
+**Connection** M15, M18 and M21 distinguish sufficient odd-site coverage from the necessary count $`\Omega(\sqrt{N/\log N})`$. The sparse construction reduces the gap to logarithmic factors.
 
 **Sources** [Coverage theorem](../science/spatial_coverage.md) · [Odd sites and empty intervals](LANDI_BRIDGE.md#from-a-rate-at-every-site-to-spatial-coverage)
 
@@ -309,3 +309,9 @@ Section numbers refer to Landi, Poletti and Schaller, [*Non-equilibrium boundary
 **Connection** M14–M29 separate the physical budgets, the proof of the time order and the sharper prediction of the window. The shared interval calculation concerns transport geometry. The channel conclusion also needs the fermionic counting and reference arguments.
 
 **Sources** [Scientific synthesis](../science/README.md) · [Path theorem](../science/reset_theorem.md) · [Critical theorem](../science/critical_reset.md) · [Limits and attribution](../references/RELATED_WORK.md)
+
+## Apply the final milestone
+
+**Test a regular layout.** Suppose ℓ divides N+1 and only multiples of ℓ dephase. Which free mode escapes all phase sites? The normalized mode with amplitudes proportional to sin(πj/ℓ) vanishes there, and its time-N integrated endpoint population is 2N sin²(π/ℓ)/(N+1). Explain why a count alone cannot yield uniform observation.
+
+[Full derivation](../science/extension.md) · [Overview](../README.md)

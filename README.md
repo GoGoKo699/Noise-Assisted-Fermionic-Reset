@@ -21,6 +21,12 @@ Error is half the diamond distance from global vacuum replacement. The guarantee
 | Unmonitored interval of length L | Complete reset requires at least a time proportional to the square of its length, regardless of the rates outside it. | [Coverage obstruction](science/spatial_coverage.md#coverage-obstruction-a-coherent-state-in-an-unmonitored-interval) |
 | Any fixed rate window $`0\lt b_-\le b\le b_+\lt \infty`$ | Constant-factor rate error preserves the reset order. | [Uniform absorption](science/absorption.md) |
 
+## Fast reset with a sublinear number of phase baths
+
+On a clean path, [randomly placing O(√N log N) phase baths](science/extension.md) with total dephasing strength b gives the optimal reset order N log(N/ε) with high probability, uniformly in port filling. Placement is sampled once, before operation. The minimum number of sites remains open up to logarithmic factors.
+
+[Worked exercise](learning/MILESTONES.md) · [Finite check](verification/check_extension.py)
+
 ## A cutoff for the long-range chain
 
 [Dephased Spin Transport](https://github.com/GoGoKo699/Dephased-Spin-Transport) supplies the spectrum of an inverse-cube network with one absorbing end. The [critical reset theorem](science/critical_reset.md) shows how its rate and mode weight survive in the actual fermionic covariance. The [particle-count argument](science/extinction.md) converts this result to an error profile for every input and external reference.
@@ -65,7 +71,7 @@ Conversely, an unmonitored interval supports a slowly evolving band-edge wavepac
 m=\Omega\!\left(\sqrt{\frac{N}{\log N}}\right).
 ```
 
-The [spatial coverage theorem](science/spatial_coverage.md) uses no access to bath records and no restriction on the rate outside the unmonitored interval. Whether substantially fewer than half the sites suffice remains open. Nonuniform engineered hopping is a different control model.
+The [spatial coverage theorem](science/spatial_coverage.md) uses no access to bath records and no restriction on the rate outside the unmonitored interval. Sublinear coverage suffices by the [sparse placement theorem](science/extension.md). Nonuniform engineered hopping is a different control model.
 
 ## Read the science
 

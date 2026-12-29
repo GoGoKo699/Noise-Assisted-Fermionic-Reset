@@ -27,7 +27,7 @@ With m dephased sites, the longest unmonitored interval after adjoining site 1 h
 m=\Omega\!\left(\sqrt{\frac{N}{\log N}}\right).
 ```
 
-The lower bound is on the number of independently dephased sites for the fixed clean unit-hopping path. It is not a lower bound on all reset architectures. The sublattice construction and the count obstruction are not matching; whether sublinear coverage suffices at the optimal time order remains open.
+The lower bound is on the number of independently dephased sites for the fixed clean unit-hopping path. It is not a lower bound on all reset architectures. [Random placement](extension.md) suffices with O(√N log N) sites, leaving a logarithmic gap to the count obstruction.
 
 ## First-event control on the odd sublattice
 

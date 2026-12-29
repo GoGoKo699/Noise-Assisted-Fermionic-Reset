@@ -111,3 +111,7 @@ This checks rendering and source correspondence. It does not establish the scien
 ## Limits
 
 The floating-point results sample the stated models. The proofs supply the uniform constants and the arbitrary-reference bounds. For the bidirectional port the target uses a flat reservoir occupation, so a Gibbs target for the hopping Hamiltonian lies outside this test. The analytical absorption proof uses its stated block constant. The finite 4N survival calculation records separate observations.
+
+## Fast reset with a sublinear number of phase baths
+
+From the repository root run `python3 verification/check_extension.py`. The [script](check_extension.py) checks finite instances of the [argument](../science/extension.md). Its assertions do not certify the general theorem.
