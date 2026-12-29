@@ -52,3 +52,7 @@ The two representations are mathematical descriptions of the same unobserved noi
 The lower bound compares protocols built from quadratic coherent dynamics, classical randomization over such dynamics, and the same single vacuum-loss port. The static clean and detuned devices attain that order. The earlier [Fermionic Reset Complexity](https://github.com/GoGoKo699/Fermionic-Reset-Complexity/tree/7cc91ccf5f1e7b503a95105b6d0b6885e1088349) result already permits interacting control to remove the logarithmic loss-action overhead. Here the scientific addition is a local autonomous realization of the noninteracting optimum.
 
 The [physical resource account](interpretation.md#counted-physical-resources) specifies the tolerated detuning and rate budgets. General extensive disorder, energy-resolving thermal reservoirs and the thermodynamic cost of creating the baths require separate analysis.
+
+## Fast reset with a sublinear number of phase baths
+
+On a clean path, [randomly placing O(√N log N) phase baths](extension.md) with total dephasing strength b gives the optimal reset order N log(N/ε) with high probability, uniformly in port filling. Placement is sampled once, before operation. The minimum number of sites remains open up to logarithmic factors.

@@ -51,3 +51,10 @@ Spatial coverage. On the clean unit-hopping path dephasing only odd sites, at ra
 6. The detuning result treats periodic backgrounds with bounded-total defects or another verified bounded-transfer band. The coherent comparator uses a defect-free period-two profile. No heat or work calculation enters the physical resource account.
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at gogoko699@gmail.com.
+
+## Fast reset with a sublinear number of phase baths
+
+On a clean path, [randomly placing O(√N log N) phase baths](science/extension.md) with total dephasing strength b gives the optimal reset order N log(N/ε) with high probability, uniformly in port filling. Placement is sampled once, before operation. The minimum number of sites remains open up to logarithmic factors.
+- Derivation and limits — science/extension.md
+- Worked exercise — learning/MILESTONES.md
+- Numerical checks — verification/check_extension.py

@@ -237,7 +237,7 @@ The sink affects those coherent oscillations and cannot be ignored. The [sublatt
 
 The converse uses a different test state. Within a long unmonitored interval, a smooth band-edge envelope is very close to an eigenvector of the free hopping matrix. Its support avoids every damping site. The [coverage obstruction](../science/spatial_coverage.md#coverage-obstruction-a-coherent-state-in-an-unmonitored-interval) bounds its change under the actual contractive no-event evolution by time times the small eigenvector residual. At an interior filling, adding or removing occupation of this same mode gives a distinguishable shifted covariance. The occupation measurement turns the slowly changing mode into a bound on the physical channel error.
 
-A clean path can therefore dispense with the even-site baths. Yet an interval of length $`L`$ free of the port and all phase baths forces a delay of at least $`(L+1)^2/(32\pi^2)`$ at error one quarter. Retaining the fast fixed-error order requires at least order $`\sqrt{N/\log N}`$ phase baths. How far the number can fall below half the sites remains open.
+A clean path can therefore dispense with the even-site baths. Yet an interval of length $`L`$ free of the port and all phase baths forces a delay of at least $`(L+1)^2/(32\pi^2)`$ at error one quarter. Retaining the fast fixed-error order requires at least order $`\sqrt{N/\log N}`$ phase baths. The [sparse construction](../science/extension.md) uses O(√N log N) sites. Only logarithmic factors separate these site counts.
 
 ## The two logarithms
 
